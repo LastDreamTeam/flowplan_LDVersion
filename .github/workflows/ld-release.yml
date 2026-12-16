@@ -110,7 +110,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 256adcd944487644cfcc3cd0764163c937f250db
           npm ci --no-audit --no-fund
-          npm run test:security
+          node ../desktop/test-upstream.mjs .
       - name: 准备中文桌面端与对应源码
         working-directory: desktop-src
         shell: bash

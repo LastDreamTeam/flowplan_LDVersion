@@ -20,13 +20,13 @@ $src = Join-Path $env:TEMP 'flowplan-desktop-ld-build'
 git clone https://github.com/yannicschuller/flowplan-desktop.git "$src"
 git -C "$src" checkout --detach 256adcd944487644cfcc3cd0764163c937f250db
 npm --prefix "$src" ci
-npm --prefix "$src" run test:security
+node desktop/test-upstream.mjs "$src"
 node desktop/prepare-windows.mjs "$src"
 npm --prefix "$src" run check
 npm --prefix "$src" run dist:win
 ```
 
-文件在源目录的 `dist` 内。也可以解压同版 `Flowplan-LD-Windows-source.zip`，进入含 package.json 的文件夹，直接运行 `npm ci`、`npm run check` 和 `npm run dist:win`。该源码已经应用 LD 修改，勿再次执行准备脚本。上游测试包含原版地址断言，原版安全测试在应用 LD 修改前运行。
+文件在源目录的 `dist` 内。也可以解压同版 `Flowplan-LD-Windows-source.zip`，进入含 package.json 的文件夹，直接运行 `npm ci`、`npm run check` 和 `npm run dist:win`。该源码已经应用 LD 修改，勿再次执行准备脚本。上游测试包含原版地址断言，原版安全测试在应用 LD 修改前运行。测试运行器只修正 Windows 盘符解析，保留所有上游断言。
 
 ## 发布和升级
 
