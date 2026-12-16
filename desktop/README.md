@@ -17,7 +17,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Flowplan-LD-Windows-Setup.exe
 ```powershell
 $env:FLOWPLAN_LD_SERVER = 'https://example.org'
 $src = Join-Path $env:TEMP 'flowplan-desktop-ld-build'
-git clone https://github.com/yannicschuller/flowplan-desktop.git "$src"
+git clone -c core.autocrlf=false -c core.eol=lf https://github.com/yannicschuller/flowplan-desktop.git "$src"
 git -C "$src" checkout --detach 256adcd944487644cfcc3cd0764163c937f250db
 npm --prefix "$src" ci
 node desktop/test-upstream.mjs "$src"
@@ -26,7 +26,7 @@ npm --prefix "$src" run check
 npm --prefix "$src" run dist:win
 ```
 
-文件在源目录的 `dist` 内。也可以解压同版 `Flowplan-LD-Windows-source.zip`，进入含 package.json 的文件夹，直接运行 `npm ci`、`npm run check` 和 `npm run dist:win`。该源码已经应用 LD 修改，勿再次执行准备脚本。上游测试包含原版地址断言，原版安全测试在应用 LD 修改前运行。测试运行器只修正 Windows 盘符解析，保留所有上游断言。
+文件在源目录的 `dist` 内。也可以解压同版 `Flowplan-LD-Windows-source.zip`，进入含 package.json 的文件夹，直接运行 `npm ci`、`npm run check` 和 `npm run dist:win`。该源码已经应用 LD 修改，勿再次执行准备脚本。上游测试包含原版地址断言，原版安全测试在应用 LD 修改前运行。克隆时保留上游 LF 行尾以便做源码断言。测试运行器只修正 Windows 盘符解析，保留所有上游断言。
 
 ## 发布和升级
 
