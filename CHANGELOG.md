@@ -2,6 +2,11 @@
 
 All releases of Flowplan, newest first. Written by the release workflow: the curated notes of release-notes/ where a release has them, and its commits.
 
+## [ld-0.14.3.3](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.3) – 2026-12-17
+
+- 在「离线与设备」单独提供 LD Windows 版下载。其他平台保留上游下载渠道。
+- 使用独立的 Windows 构建任务，提供可选安装目录的安装包、x64 和 ARM64 免安装包、更新清单、校验文件与对应源码。[构建说明](desktop/README.md)
+
 ## [ld-0.14.3.2](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.2) – 2026-12-17
 
 - 为全部 32 个内置模板提供简体中文预览和生成内容，包括关联表、视图与示例记录。

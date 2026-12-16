@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "improvements": [
+    {
+      "de": "Unter Offline und Geräte gibt es nun das Windows-Installationsprogramm von Flowplan LD und ZIP-Dateien für x64 und ARM64.",
+      "en": "Offline and devices now offers the Flowplan LD installer for Windows and standalone ZIP downloads for x64 and ARM64.",
+      "zh": "在「离线与设备」直接下载 Flowplan LD 的 Windows 安装包，或选择 x64 和 ARM64 免安装版。"
+    }
+  ]
+}

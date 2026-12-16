@@ -38,7 +38,7 @@ jobs:
       - name: 语言和版本检查回归
         run: |
           node --import tsx --import ./tests/helpers/cleanup.mjs --test --test-concurrency=2 \
-            tests/{ld-catalog-zh,ld-linked-zh,ld-other-zh,ld-defaults-zh,emoji,i18n,content-locale,zh-hant-1057,i18n-sample-content,clock,docs-content,i18n-literals,about,admin-summary-1055,build-info,release-notes,update-check-now,update-check}.test.ts
+            tests/{ld-windows,ld-catalog-zh,ld-linked-zh,ld-other-zh,ld-defaults-zh,emoji,i18n,content-locale,zh-hant-1057,i18n-sample-content,clock,docs-content,i18n-literals,about,admin-summary-1055,build-info,release-notes,update-check-now,update-check}.test.ts
       - run: npm run build
         env:
           GIT_COMMIT: ${{ github.sha }}
@@ -79,8 +79,85 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
+  windows:
+    if: github.repository == 'LastDreamTeam/flowplan_LDVersion' && github.ref == 'refs/heads/main_ld'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      FLOWPLAN_LD_SERVER: ${{ vars.FLOWPLAN_LD_SERVER }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: yannicschuller/flowplan-desktop
+          ref: 256adcd944487644cfcc3cd0764163c937f250db # v1.5.0
+          path: desktop-src
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop-src/package-lock.json
+      - name: 安装桌面端锁定依赖，检查上游原版
+        working-directory: desktop-src
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 256adcd944487644cfcc3cd0764163c937f250db
+          npm ci --no-audit --no-fund
+          npm run test:security
+      - name: 准备中文桌面端与对应源码
+        working-directory: desktop-src
+        shell: bash
+        run: |
+          set -euo pipefail
+          node ../desktop/prepare-windows.mjs .
+          cp ../desktop/test-windows.mjs test/ld-windows.mjs
+          npm run check
+          mkdir ../windows
+          git add -u
+          git add LD-NOTICE.md test/ld-windows.mjs
+          git archive --format=zip --prefix=flowplan-ld-desktop/ --output=../windows/Flowplan-LD-Windows-source.zip "$(git write-tree)"
+      - name: 生成 Windows 双架构安装包和两个免安装包
+        working-directory: desktop-src
+        run: npm run dist:win
+      - name: 核对更新清单并启动 x64 免安装版
+        working-directory: desktop-src
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = 'Flowplan-LD-Windows-Setup.exe','Flowplan-LD-Windows-Setup.exe.blockmap','Flowplan-LD-Windows-x64.zip','Flowplan-LD-Windows-arm64.zip','latest.yml'
+          foreach ($file in $files) {
+            if ((Get-Item -LiteralPath "dist/$file").Length -lt 1) {throw $file}
+            Copy-Item -LiteralPath "dist/$file" -Destination ../windows
+          }
+          $manifest = Get-Content -LiteralPath dist/latest.yml -Raw
+          $setup = 'Flowplan-LD-Windows-Setup.exe'
+          $digest = [Convert]::ToBase64String([Convert]::FromHexString((Get-FileHash "dist/$setup" -Algorithm SHA512).Hash))
+          if (!$manifest.Contains($digest) -or !$manifest.Contains($setup)) {throw "安装包校验失败"}
+          $destination = Join-Path $env:RUNNER_TEMP 'flowplan-ld-smoke'
+          Expand-Archive -LiteralPath dist/Flowplan-LD-Windows-x64.zip -DestinationPath $destination
+          $env:FLOWPLAN_APP = Join-Path $destination 'Flowplan LD.exe'
+          node test/ld-windows.mjs
+          if ($LASTEXITCODE) {throw "Windows 首启检查失败"}
+          Get-ChildItem ../windows -File | Sort-Object Name | ForEach-Object {
+            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + "  " + $_.Name
+          } | Set-Content ../windows/Windows-SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flowplan-windows
+          path: windows/*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
   draft:
-    needs: build
+    needs: [build, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -89,6 +166,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: flowplan-ld
+      - uses: actions/download-artifact@v8
+        with:
+          name: flowplan-windows
+          path: windows
       - name: 仅创建草稿，保留已发布版本
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,6 +178,7 @@ jobs:
           set -euo pipefail
           name="flowplan-$TAG-linux-amd64.tar.gz"
           sha256sum -c "$name.sha256"
+          (cd windows && sha256sum -c Windows-SHA256SUMS.txt)
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main_ld" --jq .commit.sha)" = "$GITHUB_SHA"
-          gh release create "$TAG" "$name" "$name.sha256" --draft --target "$GITHUB_SHA" \
-            --title "Flowplan LD ${TAG#ld-}" --notes "Linux x64 独立运行包，使用 Node.js 26。" --repo "$GITHUB_REPOSITORY"
+          gh release create "$TAG" "$name" "$name.sha256" windows/* --draft --target "$GITHUB_SHA" \
+            --title "Flowplan LD ${TAG#ld-}" --notes "Windows 桌面端及 Linux x64 独立运行包。" --repo "$GITHUB_REPOSITORY"

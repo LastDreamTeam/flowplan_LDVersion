@@ -1,7 +1,7 @@
 {
-  "tag_name": "ld-0.14.3.2",
+  "tag_name": "ld-0.14.3.3",
   "target_commitish": "main_ld",
-  "name": "Flowplan LD 0.14.3.2 · 模板与任务汉化",
-  "html_url": "https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.2",
-  "body": "32 个内置模板及其生成内容、任务字段、工作区预设、白板、快捷键卡片和 Emoji 搜索支持简体中文。"
+  "name": "Flowplan LD 0.14.3.3 · Windows 桌面版",
+  "html_url": "https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.3",
+  "body": "在「离线与设备」下载 LD Windows 桌面版。支持自选安装目录，同时提供 x64、ARM64 免安装版和源码。"
 }

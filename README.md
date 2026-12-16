@@ -220,7 +220,9 @@ curl -fsS http://127.0.0.1:3000/api/health
   <img src=".github/assets/readme/mobile-journal.webp" alt="手机上的日记" width="32%">
 </p>
 
-浏览器可将站点安装为 PWA。上游另提供 [macOS、Windows 和 Linux 客户端](https://flowplan.org/download)、[iPhone 与 iPad 客户端](https://apps.apple.com/app/id6825801344)和 [Android APK](https://flowplan.org/download/android.apk)。这些独立客户端有各自的版本与更新渠道。连接时填写自建实例地址。[桌面快速捕获](https://docs.flowplan.org/en/desktop-capture) · [移动端使用说明](https://docs.flowplan.org/en/mobile-apps) · [推送中继源码](https://github.com/yannicschuller/flowplan-push)
+Windows 10 及以上可下载 [Flowplan LD 安装包](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/latest/download/Flowplan-LD-Windows-Setup.exe)，可选安装目录。另有 [x64 免安装版](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/latest/download/Flowplan-LD-Windows-x64.zip) 和 [ARM64 免安装版](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/latest/download/Flowplan-LD-Windows-arm64.zip)。当前构建未做代码签名。安装前请核对 [SHA-256](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/latest/download/Windows-SHA256SUMS.txt)。[源码与 Windows 构建步骤](desktop/README.md)
+
+浏览器可将站点安装为 PWA。上游另提供 [macOS 和 Linux 客户端](https://flowplan.org/download)、[iPhone 与 iPad 客户端](https://apps.apple.com/app/id6825801344)和 [Android APK](https://flowplan.org/download/android.apk)。这些独立客户端有各自的版本与更新渠道。连接时填写自建实例地址。[桌面快速捕获](https://docs.flowplan.org/en/desktop-capture) · [移动端使用说明](https://docs.flowplan.org/en/mobile-apps) · [推送中继源码](https://github.com/yannicschuller/flowplan-push)
 
 ## 接入 AI 助手
 
@@ -294,16 +296,16 @@ npm run dev
 <!-- i18n:start -->
 | 语言 | 代码 | 已填写 / 总条目 | 本仓覆盖率 |
 | --- | --- | ---: | --- |
-| 🇩🇪 Deutsch（内置） | `de` | 19,722 / 19,722 | 100% |
-| 🇬🇧 English（内置） | `en` | 19,722 / 19,722 | 100% |
-| 🇺🇸 English (US)（内置） | `en-US` | 19,722 / 19,722 | 100% |
-| 🇪🇸 Español | `es` | 19,708 / 19,722 | 99% |
-| 🇫🇷 Français | `fr` | 19,660 / 19,722 | 99% |
-| 🇵🇱 Polski | `pl` | 19,660 / 19,722 | 99% |
-| 🇵🇹 Português | `pt` | 19,660 / 19,722 | 99% |
-| 🇨🇳 简体中文 | `zh` | 19,722 / 19,722 | 100% |
-| 🇷🇺 Русский | `ru` | 19,660 / 19,722 | 99% |
-| 🇹🇼 繁體中文 | `zh-Hant` | 19,660 / 19,722 | 99% |
+| 🇩🇪 Deutsch（内置） | `de` | 19,725 / 19,725 | 100% |
+| 🇬🇧 English（内置） | `en` | 19,725 / 19,725 | 100% |
+| 🇺🇸 English (US)（内置） | `en-US` | 19,725 / 19,725 | 100% |
+| 🇪🇸 Español | `es` | 19,707 / 19,725 | 99% |
+| 🇫🇷 Français | `fr` | 19,659 / 19,725 | 99% |
+| 🇵🇱 Polski | `pl` | 19,659 / 19,725 | 99% |
+| 🇵🇹 Português | `pt` | 19,659 / 19,725 | 99% |
+| 🇨🇳 简体中文 | `zh` | 19,725 / 19,725 | 100% |
+| 🇷🇺 Русский | `ru` | 19,659 / 19,725 | 99% |
+| 🇹🇼 繁體中文 | `zh-Hant` | 19,659 / 19,725 | 99% |
 
 也可用 GitHub 账号登录[上游翻译平台](https://translate.flowplan.org)，为原项目提交译文。
 

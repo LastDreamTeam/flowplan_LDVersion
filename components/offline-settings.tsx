@@ -1,6 +1,6 @@
 "use client";
 import { useLocale, useT } from "./i18n";
-import { ANDROID_APK_URL, APP_STORE_URL, DOWNLOAD_URL } from "@/lib/app-links";
+import { ANDROID_APK_URL, APP_STORE_URL, DOWNLOAD_URL, LD_WINDOWS_RELEASE, LD_WINDOWS_SETUP } from "@/lib/app-links";
 import { friendlyError } from "./ui";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CircleNotch } from "@phosphor-icons/react";
@@ -642,7 +642,25 @@ export function OfflineSettings({
             </a>
           </SettingRow>
           <SettingRow
-            label={t("macOS, Windows und Linux", "macOS, Windows and Linux")}
+            label="Windows · Flowplan LD"
+            description={
+              <>
+                {t(
+                  "Für x64 und ARM64 mit frei wählbarem Installationsordner. Die Datei ist nicht digital signiert.",
+                  "For x64 and ARM64. Choose your installation folder. The installer is unsigned.",
+                )}{" "}
+                <a className="inline-link" href={LD_WINDOWS_RELEASE} target="_blank" rel="noopener noreferrer">
+                  {t("ZIP-Dateien und Prüfsummen", "Portable ZIPs and checksums")}
+                </a>
+              </>
+            }
+          >
+            <a className="button primary" href={LD_WINDOWS_SETUP} target="_blank" rel="noopener noreferrer">
+              {t("Installer herunterladen", "Download installer")}
+            </a>
+          </SettingRow>
+          <SettingRow
+            label={t("macOS und Linux · Originalversion", "macOS and Linux · Upstream")}
             description={t(
               "Desktop-App mit Schnellerfassung von überall.",
               "Desktop app with quick capture from anywhere.",
