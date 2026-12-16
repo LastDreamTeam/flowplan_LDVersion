@@ -1,0 +1,102 @@
+name: 构建 Flowplan LD 发布草稿
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ld-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'LastDreamTeam/flowplan_LDVersion' && github.ref == 'refs/heads/main_ld'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    outputs:
+      tag: ${{ steps.manifest.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - name: 校验版本
+        id: manifest
+        run: |
+          tag=$(jq -er 'select(.target_commitish=="main_ld") | .tag_name' ld-release.json)
+          [[ "$tag" =~ ^ld-[0-9]+\.[0-9]+\.[0-9]+\.[1-9][0-9]*$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run i18n -- --check
+      - name: 语言和版本检查回归
+        run: |
+          node --import tsx --import ./tests/helpers/cleanup.mjs --test --test-concurrency=2 \
+            tests/{i18n,content-locale,zh-hant-1057,i18n-sample-content,clock,docs-content,i18n-literals,about,admin-summary-1055,build-info,release-notes,update-check-now,update-check}.test.ts
+      - run: npm run build
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+          FLOWPLAN_CHANNEL: release
+          FLOWPLAN_SKIP_TYPECHECK: '1'
+      - run: npm run check:standalone
+      - name: 打包 Linux x64，校验 draw.io 与中文字体
+        env:
+          TAG: ${{ steps.manifest.outputs.tag }}
+        run: |
+          set -euo pipefail
+          vendor="$RUNNER_TEMP/vendor"
+          mkdir -p "$vendor/fonts/noto-cjk"
+          node scripts/drawio-fetch.mjs "$vendor/drawio"
+          (
+            cd "$vendor/fonts/noto-cjk"
+            base=https://github.com/notofonts/noto-cjk/releases/download/Sans2.004
+            curl -fsSL --retry 3 -o sc.zip "$base/18_NotoSansSC.zip"
+            curl -fsSL --retry 3 -o tc.zip "$base/19_NotoSansTC.zip"
+            echo '4d107c09ada479d3e48b6e78c83835773cbd9214bf6e12cdb7b60f8e068292ec  sc.zip' | sha256sum -c -
+            echo 'fbbcb216be8056a436c7ec142847f302bb1932d07bdad8b322f4953a389d7cbc  tc.zip' | sha256sum -c -
+            unzip -q -j sc.zip NotoSansSC-Regular.otf NotoSansSC-Bold.otf LICENSE
+            unzip -q -j tc.zip NotoSansTC-Regular.otf NotoSansTC-Bold.otf
+            rm sc.zip tc.zip
+          )
+          name="flowplan-$TAG-linux-amd64"
+          bash scripts/ld-standalone.sh "$RUNNER_TEMP/$name" "$vendor"
+          cd "$RUNNER_TEMP"
+          printf '%s\n' "$TAG" > "$name/VERSION"
+          printf '%s\n' "$GITHUB_SHA" > "$name/COMMIT"
+          tar --exclude="$name/.next/cache" --owner=0 --group=0 --numeric-owner -czf "$name.tar.gz" "$name"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flowplan-ld
+          path: ${{ runner.temp }}/flowplan-ld-*-linux-amd64.tar.gz*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: flowplan-ld
+      - name: 仅创建草稿，保留已发布版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          name="flowplan-$TAG-linux-amd64.tar.gz"
+          sha256sum -c "$name.sha256"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main_ld" --jq .commit.sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" "$name" "$name.sha256" --draft --target "$GITHUB_SHA" \
+            --title "Flowplan LD ${TAG#ld-}" --notes "Linux x64 独立运行包，使用 Node.js 26。" --repo "$GITHUB_REPOSITORY"
