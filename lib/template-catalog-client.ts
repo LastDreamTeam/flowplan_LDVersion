@@ -1,5 +1,5 @@
 // The template catalog in the browser, loaded on demand: the catalog
-// (lib/template-catalogs.ts, both languages) is about 22 KB of gzipped
+// (lib/template-catalogs.ts, all languages) is a separate chunk of
 // JavaScript that only the template gallery and the "new page from a
 // template" flows need, so it stays out of the workspace shell (its
 // JavaScript budget, scripts/quality-check.mjs). The server imports

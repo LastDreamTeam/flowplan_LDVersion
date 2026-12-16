@@ -38,7 +38,7 @@ jobs:
       - name: 语言和版本检查回归
         run: |
           node --import tsx --import ./tests/helpers/cleanup.mjs --test --test-concurrency=2 \
-            tests/{i18n,content-locale,zh-hant-1057,i18n-sample-content,clock,docs-content,i18n-literals,about,admin-summary-1055,build-info,release-notes,update-check-now,update-check}.test.ts
+            tests/{ld-catalog-zh,ld-linked-zh,ld-other-zh,ld-defaults-zh,emoji,i18n,content-locale,zh-hant-1057,i18n-sample-content,clock,docs-content,i18n-literals,about,admin-summary-1055,build-info,release-notes,update-check-now,update-check}.test.ts
       - run: npm run build
         env:
           GIT_COMMIT: ${{ github.sha }}

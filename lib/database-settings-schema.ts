@@ -217,7 +217,7 @@ export function doneRule(fields: Field[], settings: DatabaseSettings | undefined
   const configured = settings?.done && fields.find((f) => f.id === settings.done!.field);
   if (configured) return { field: configured, values: settings!.done!.values };
   const selects = fields.filter((f) => f.type === "select");
-  const status = selects.find((f) => /status|stand|zustand|phase/i.test(f.name)) || selects.find((f) => f.options?.some(isDoneWord));
+  const status = selects.find((f) => /status|stand|zustand|phase|^状态$/i.test(f.name)) || selects.find((f) => f.options?.some(isDoneWord));
   const values = status?.options?.filter(isDoneWord) || [];
   if (status && values.length) return { field: status, values };
   const check = fields.find((f) => f.type === "checkbox" && DONE_CHECKBOX.test(plainName(f.name)));

@@ -1,6 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadEmojiEntries, searchEmojis as search } from "../lib/emoji-data";
+import { exactEmoji, rankEmojis } from "../lib/emoji-rank";
+
+test("Simplified Chinese emoji labels, tags and suggestions retain English search", async () => {
+  const zh = await loadEmojiEntries("zh");
+  assert.equal(zh, await loadEmojiEntries("zh"));
+  assert.notEqual(zh, await loadEmojiEntries("en"));
+  for (const query of ["火箭", "太空", "rocket", "火箭 rocket"]) {
+    assert.ok(search(zh, query).some((entry) => entry.emoji === "🚀" && entry.label === "火箭"));
+  }
+  assert.equal(rankEmojis(zh, "火箭")[0]?.emoji, "🚀");
+  assert.equal(exactEmoji(zh, "火箭")?.emoji, "🚀");
+  assert.equal(exactEmoji(zh, "rocket")?.emoji, "🚀");
+  assert.equal(exactEmoji(zh, "smile")?.emoji, "😄");
+});
 test("full emoji search includes localized names, English keywords, flags, keycaps and skin variations", async () => {
   const emojiEntries = await loadEmojiEntries("de");
   const searchEmojis = (query: string, group?: string, tone?: string) => search(emojiEntries, query, group, tone);

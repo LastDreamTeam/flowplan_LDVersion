@@ -62,10 +62,10 @@ export type SetupStepName = "spaces" | "modules" | "workspace" | "look" | "invit
 // The commands that apply a setup to the new workspace `workspaceId`,
 // whose first space is `spaceId` – in order. Pure: the tests check it,
 // lib/api.ts runs it.
-export function setupSteps(workspaceId: string, spaceId: string, setup: WorkspaceSetup): SetupStep[] {
+export function setupSteps(workspaceId: string, spaceId: string, setup: WorkspaceSetup, defaultSpaceName = "Teamspace"): SetupStep[] {
   const steps: SetupStep[] = [];
   const spaces = setup.spaces?.map((s) => s.trim()) ?? [];
-  if (spaces.length && spaces[0] !== "Teamspace") steps.push({ step: "spaces", body: { action: "space.update", spaceId, name: spaces[0] } });
+  if (spaces.length && spaces[0] !== defaultSpaceName) steps.push({ step: "spaces", body: { action: "space.update", spaceId, name: spaces[0] } });
   for (const name of spaces.slice(1)) steps.push({ step: "spaces", body: { action: "space.create", workspaceId, name } });
   if (setup.modulesOff) {
     // The whole list as switches: off what is chosen off (with what needs
@@ -96,6 +96,7 @@ export type SetupResult = { id: string; inviteLink?: string };
 export async function applyWorkspaceSetup(
   io: {
     create: () => Promise<string>;
+    defaultSpaceName?: string;
     firstSpace: (workspaceId: string) => Promise<string>;
     run: (body: Record<string, unknown>) => Promise<unknown>;
   },
@@ -103,7 +104,7 @@ export async function applyWorkspaceSetup(
 ): Promise<SetupResult> {
   const id = await io.create();
   const result: SetupResult = { id };
-  for (const { step, body } of setupSteps(id, await io.firstSpace(id), setup)) {
+  for (const { step, body } of setupSteps(id, await io.firstSpace(id), setup, io.defaultSpaceName)) {
     const value = (await io.run(body)) as { url?: unknown } | undefined;
     if (step === "inviteLink" && typeof value?.url === "string") result.inviteLink = value.url;
   }

@@ -119,7 +119,7 @@ export async function seedExamples(wid: string, sid: string, user: string) {
         priority: priority[i % 3],
         date: date.toISOString().slice(0, 10),
         assignee: user,
-        tags: [i % 2 ? ct("Produkt", "Product") : "Design"],
+        tags: [i % 2 ? ct("Produkt", "Product") : ct("Design", "Design")],
       }),
       i,
       user,
@@ -157,7 +157,7 @@ export async function createWorkspace(user: string, name: string, examples = fal
       "INSERT INTO spaces(id,workspace_id,name,owner_id) VALUES(?,?,?,?)",
       sid,
       wid,
-      "Teamspace",
+      ct("Teamspace", "Teamspace"),
       user,
     );
     if (welcome) await seedWelcome(wid, sid, user);

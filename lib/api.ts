@@ -1333,6 +1333,7 @@ async function runCommand(
           const made = await applyWorkspaceSetup(
             {
               create: () => createWorkspaceInner(user.id, name),
+              defaultSpaceName: ct("Teamspace", "Teamspace"),
               firstSpace: async (workspaceId) => (await one<{ id: string }>("SELECT id FROM spaces WHERE workspace_id=?", workspaceId))!.id,
               run: (body) => command(user, body, true, undefined, afterCommit),
             },
@@ -5962,10 +5963,10 @@ async function createWorkspaceInner(user: string, name: string) {
     "INSERT INTO spaces(id,workspace_id,name,owner_id) VALUES(?,?,?,?)",
     sid,
     wid,
-    "Teamspace",
+    ct("Teamspace", "Teamspace"),
     user,
   );
-  await createPage(wid, sid, user, "Willkommen");
+  await createPage(wid, sid, user, ct("Willkommen", "Welcome"));
   return wid;
 }
 import { inlineCommentCommand, messageInput } from "./inline-comments";

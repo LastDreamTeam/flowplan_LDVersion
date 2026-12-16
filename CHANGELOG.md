@@ -2,6 +2,11 @@
 
 All releases of Flowplan, newest first. Written by the release workflow: the curated notes of release-notes/ where a release has them, and its commits.
 
+## [ld-0.14.3.2](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.2) – 2026-12-17
+
+- 为全部 32 个内置模板提供简体中文预览和生成内容，包括关联表、视图与示例记录。
+- 补齐新建任务字段、工作区预设、白板、快捷键卡片和 Emoji 搜索的中文支持。保留原有数据和自定义名称。
+
 ## [ld-0.14.3.1](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.1) – 2026-12-16
 
 - 默认使用简体中文，保留你已选择的语言。

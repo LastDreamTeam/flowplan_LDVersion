@@ -75,7 +75,7 @@ export const WORKSPACE_PRESETS: readonly WorkspacePreset[] = [
     off: ["flashcards", "journal", "notebooks"],
     spaces: [
       { de: "Planung", en: "Planning" },
-      { de: "Umsetzung", en: "Delivery" },
+      { de: "Umsetzung", en: "Delivery||project" },
       { de: "Dokumentation", en: "Documentation" },
     ],
     library: false,
@@ -201,7 +201,7 @@ export function isPlainDraft(draft: WorkspaceDraft, t: T): boolean {
     draft.off.length === plain.off.length &&
     draft.off.every((m) => plain.off.includes(m)) &&
     draft.spaces.length === 1 &&
-    draft.spaces[0].trim() === "Teamspace" &&
+    draft.spaces[0].trim() === plain.spaces[0] &&
     !draft.icon &&
     !draft.accent &&
     !draft.library &&

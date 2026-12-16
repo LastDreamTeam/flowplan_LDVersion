@@ -14,7 +14,7 @@ import { addBackCloser, installAppBack, locationKey } from "@/lib/app-back";
 import { firstRun, installAppShortcuts } from "@/lib/app-shortcuts";
 import { desktopApp, desktopPageLink, inDesktopApp, nativeApp, nativeQuickCapture, offerDesktopApp, openInWindow, openProfileSwitcher, useProfileSwitcherWay } from "@/lib/native-app";
 import { currentOS } from "@/lib/device-os";
-import { LOCALE_TAG, tr } from "@/lib/locale-tag";
+import { LOCALE_TAG, PAGE_LOCALE, tr } from "@/lib/locale-tag";
 import { useLocale, useT, writeLocaleCookie } from "./i18n";
 import { confirmDanger } from "./confirm-dialog";
 import { OfflineStatus } from "./offline-status";
@@ -470,7 +470,7 @@ const loadNotebookView = () => import("./notebook/notebook-view");
 // The template catalog loads on demand (lib/template-catalog-client.ts):
 // the gallery and the template flows await it; code that runs after a
 // template was chosen reads it with catalogNow().
-const CATALOG_LOCALE = LOCALE_TAG === "de-DE" ? "de" : "en";
+const CATALOG_LOCALE = PAGE_LOCALE;
 const catalogNow = () => loadedCatalog(CATALOG_LOCALE) ?? {};
 const DocumentEditor = dynamic(() => loadView(loadEditor), {
   ssr: false,

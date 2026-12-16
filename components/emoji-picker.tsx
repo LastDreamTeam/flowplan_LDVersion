@@ -126,8 +126,8 @@ export default function EmojiPicker({
           <button
             key={e.hexcode}
             type="button"
-            title={locale === "de" ? e.label : e.labelEn}
-            aria-label={`${locale === "de" ? e.label : e.labelEn} ${e.emoji}`}
+            title={e.label}
+            aria-label={`${e.label} ${e.emoji}`}
             aria-pressed={selected === e.emoji}
             disabled={busy}
             onClick={() => {

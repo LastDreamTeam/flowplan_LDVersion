@@ -7,6 +7,7 @@
 // data, so ./shortcut-cards.mjs writes these rows into
 // lib/template-shortcut-cards.ts; tests/study-templates.test.ts fails when
 // the checked-in rows no longer match the keymap.
+import zhCatalog from "../locales/zh.json" with { type: "json" };
 import { DEFAULT_KEYMAP, SHORTCUT_ACTIONS, formatCombo } from "../lib/keymap";
 import { actionLabel, fixedShortcutGroups } from "../components/keyboard-shortcuts";
 
@@ -54,11 +55,19 @@ export function shortcutCardRows(t: T): ShortcutCardRow[] {
 export function shortcutCardsModule() {
   const de = shortcutCardRows((d) => d),
     en = shortcutCardRows((_d, e) => e);
+  // Translate the labels, keeping platform key combinations and row order intact.
+  const label = (key: string) => {
+    if (key === "Keyboard shortcut overview") return "键盘快捷键概览";
+    const value = (zhCatalog as Record<string, string>)[key];
+    if (!value) throw new Error("Missing Chinese shortcut label: " + key);
+    return value;
+  };
+  const zh = en.map(({ cells }) => ({ cells: { ...cells, title: label(cells.title), area: label(cells.area) } }));
   return `// Written by scripts/shortcut-cards.mjs (npm run shortcut-cards) from the
 // keymap (scripts/shortcut-card-rows.ts) – do not edit by hand. The records of
 // the template "Flowplan-Tastenkürzel" (lib/template-rows.ts).
 import type { CatalogRow } from "./template-catalog";
 
-export const shortcutCards: { de: CatalogRow[]; en: CatalogRow[] } = ${JSON.stringify({ de, en }, null, 2)};
+export const shortcutCards: { de: CatalogRow[]; en: CatalogRow[]; zh: CatalogRow[] } = ${JSON.stringify({ de, en, zh }, null, 2)};
 `;
 }

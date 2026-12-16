@@ -6,9 +6,10 @@
 //
 //   npm run shortcut-cards
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const { shortcutCardsModule } = await import("./shortcut-card-rows.ts");
 const target = join(root, "lib/template-shortcut-cards.ts");
 const text = shortcutCardsModule();

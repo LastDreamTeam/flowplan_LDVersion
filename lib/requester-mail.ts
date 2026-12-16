@@ -137,7 +137,7 @@ export async function ensureRequesterField(pageId: string, chosen?: string | nul
     if (!field || field.type !== "email") throw new HttpError(400, "Die Eigenschaft für anfragende Personen muss eine E-Mail-Eigenschaft der Datenbank sein.");
     return field.id;
   }
-  const names = new Set(["anfragende person", "requester", ct("Anfragende Person", "Requester").toLowerCase()]);
+  const names = new Set(["anfragende person", "requester", "请求人", ct("Anfragende Person", "Requester").toLowerCase()]);
   const named = fields.find((f) => f.type === "email" && names.has(f.name.trim().toLowerCase()));
   if (named) return named.id;
   const field = { id: id().slice(0, 8), name: ct("Anfragende Person", "Requester"), type: "email" } as Field;

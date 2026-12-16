@@ -181,10 +181,10 @@ export function colorOptions(
 // The look options without a colour had before (#242 keeps it): a few
 // fixed words in colour, everything else grey.
 export function legacyOptionColor(value: string): "green" | "blue" | "red" | "yellow" | "gray" {
-  if (["Erledigt", "Niedrig", "Done", "Low"].includes(value)) return "green";
-  if (["In Arbeit", "Design", "In progress"].includes(value)) return "blue";
-  if (["Hoch", "High"].includes(value)) return "red";
-  if (["Mittel", "Produkt", "Medium", "Product"].includes(value)) return "yellow";
+  if (["Erledigt", "Niedrig", "Done", "Low", "完成", "已完成", "低"].includes(value)) return "green";
+  if (["In Arbeit", "Design", "In progress", "设计", "进行中"].includes(value)) return "blue";
+  if (["Hoch", "High", "高"].includes(value)) return "red";
+  if (["Mittel", "Produkt", "Medium", "Product", "中", "中等", "产品"].includes(value)) return "yellow";
   return "gray";
 }
 

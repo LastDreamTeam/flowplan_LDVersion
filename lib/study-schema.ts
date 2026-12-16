@@ -89,13 +89,13 @@ export const studySettingsSchema = z.object({
 export type StudySettings = z.infer<typeof studySettingsSchema>;
 // The types a side may come from: text-like properties (stored values).
 export const STUDY_FIELD_TYPES: ReadonlySet<string> = new Set(["text", "url", "email", "phone", "select", "multiselect", "number"]);
-// Options of a card type property read by their name (German and English,
+// Options of a card type property read by their name (German, English and Simplified Chinese,
 // any letter case) when the mapping does not name them.
 const TYPE_NAMES: [RegExp, CardType][] = [
-  [/^(cloze|l(ü|ue)cke(ntext)?|l(ü|ue)ckentext)$/, "cloze"],
-  [/^(typed|type( in)?( the)? answer|eintippen|antwort eintippen|tippen)$/, "typed"],
-  [/^(choice|multiple[ -]?choice|mc|auswahl)$/, "choice"],
-  [/^(occlusion|image occlusion|bildverdeckung)$/, "occlusion"],
+  [/^(填空|cloze|l(ü|ue)cke(ntext)?|l(ü|ue)ckentext)$/, "cloze"],
+  [/^(输入答案|typed|type( in)?( the)? answer|eintippen|antwort eintippen|tippen)$/, "typed"],
+  [/^(多项选择|choice|multiple[ -]?choice|mc|auswahl)$/, "choice"],
+  [/^(图像遮挡|occlusion|image occlusion|bildverdeckung)$/, "occlusion"],
 ];
 export function typeOfOption(value: string, map?: Record<string, CardType>): CardType {
   if (map && value in map) return map[value];

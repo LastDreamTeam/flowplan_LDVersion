@@ -7,6 +7,6 @@ import type { CatalogRow, CatalogTemplate } from "./template-catalog";
 import { shortcutCards } from "./template-shortcut-cards";
 
 export function catalogRows(key: string, template: CatalogTemplate, locale: string): CatalogRow[] {
-  if (key === "shortcuts") return shortcutCards[locale === "de" ? "de" : "en"];
+  if (key === "shortcuts") return shortcutCards[locale === "de" || locale === "zh" ? locale : "en"];
   return template.rows || [];
 }

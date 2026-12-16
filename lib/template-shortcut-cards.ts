@@ -3,7 +3,7 @@
 // the template "Flowplan-Tastenkürzel" (lib/template-rows.ts).
 import type { CatalogRow } from "./template-catalog";
 
-export const shortcutCards: { de: CatalogRow[]; en: CatalogRow[] } = {
+export const shortcutCards: { de: CatalogRow[]; en: CatalogRow[]; zh: CatalogRow[] } = {
   "de": [
     {
       "cells": {
@@ -789,6 +789,400 @@ export const shortcutCards: { de: CatalogRow[]; en: CatalogRow[] } = {
         "mac": "Esc",
         "pc": "Esc",
         "area": "Presentation"
+      }
+    }
+  ],
+  "zh": [
+    {
+      "cells": {
+        "title": "搜索与命令",
+        "mac": "⌘ K",
+        "pc": "Ctrl + K",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "在页面上查找",
+        "mac": "⌘ F",
+        "pc": "Ctrl + F",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "新页面",
+        "mac": "⌘ N",
+        "pc": "Ctrl + N",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "快速捕获",
+        "mac": "⌥ ⌘ N",
+        "pc": "Ctrl + Alt + N",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "键盘快捷键概览",
+        "mac": "? / ⌘ /",
+        "pc": "? / Ctrl + /",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "在阅读和编辑之间切换",
+        "mac": "⌥ ⌘ E",
+        "pc": "Ctrl + Alt + E",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "显示或隐藏侧边栏",
+        "mac": "⌥ ⌘ B",
+        "pc": "Ctrl + Alt + B",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "显示或隐藏文档列表",
+        "mac": "⌥ ⌘ V",
+        "pc": "Ctrl + Alt + V",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "专注模式开启或关闭",
+        "mac": "⌥ ⌘ Z",
+        "pc": "Ctrl + Alt + Z",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "显示或隐藏评论",
+        "mac": "⌥ ⌘ K",
+        "pc": "Ctrl + Alt + K",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "打开或关闭“问 AI”",
+        "mac": "⌥ ⌘ A",
+        "pc": "Ctrl + Alt + A",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "打开或关闭分屏视图",
+        "mac": "⌥ ⌘ S",
+        "pc": "Ctrl + Alt + S",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "演示文档",
+        "mac": "⌥ ⌘ P",
+        "pc": "Ctrl + Alt + P",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "日记：打开今天",
+        "mac": "⌥ ⌘ Y",
+        "pc": "Ctrl + Alt + Y",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "折叠所有部分",
+        "mac": "⌥ ⌘ X",
+        "pc": "Ctrl + Alt + X",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "展开所有部分",
+        "mac": "⌥ ⌘ O",
+        "pc": "Ctrl + Alt + O",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "返回上一页",
+        "mac": "⌘ [ / ⌥ ←",
+        "pc": "Ctrl + [ / Alt + ←",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "前往下一页",
+        "mac": "⌘ ] / ⌥ →",
+        "pc": "Ctrl + ] / Alt + →",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "前往：我的任务",
+        "mac": "G dann T",
+        "pc": "G dann T",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "前往：主页",
+        "mac": "G dann H",
+        "pc": "G dann H",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "前往：收件箱",
+        "mac": "G dann I",
+        "pc": "G dann I",
+        "area": "应用"
+      }
+    },
+    {
+      "cells": {
+        "title": "区块和命令",
+        "mac": "/",
+        "pc": "/",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "提及人员、页面和日期",
+        "mac": "@",
+        "pc": "@",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "加粗 / 斜体 / 下划线",
+        "mac": "⌘ B / ⌘ I / ⌘ U",
+        "pc": "Ctrl + B / Ctrl + I / Ctrl + U",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "删除线",
+        "mac": "⇧ ⌘ S",
+        "pc": "Ctrl + Shift + S",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "突出显示",
+        "mac": "⇧ ⌘ H",
+        "pc": "Ctrl + Shift + H",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "隐藏（剧透）",
+        "mac": "⌥ ⌘ H",
+        "pc": "Ctrl + Alt + H",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "抽认卡填空：新编号 / 与上一个编号相同",
+        "mac": "⌥ ⌘ G / ⌥ ⇧ ⌘ G",
+        "pc": "Ctrl + Alt + G / Ctrl + Alt + Shift + G",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "标题 1–3",
+        "mac": "⌥ ⌘ 1 / ⌥ ⌘ 2 / ⌥ ⌘ 3",
+        "pc": "Ctrl + Alt + 1 / Ctrl + Alt + 2 / Ctrl + Alt + 3",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "将文本居中",
+        "mac": "⇧ ⌘ E",
+        "pc": "Ctrl + Shift + E",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "脚注",
+        "mac": "⌥ ⌘ F",
+        "pc": "Ctrl + Alt + F",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "文本评论",
+        "mac": "⌥ ⌘ M",
+        "pc": "Ctrl + Alt + M",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "将该行变为任务，然后更改其状态：未完成 → 进行中 → 完成",
+        "mac": "⌘ L",
+        "pc": "Ctrl + L",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "移动区块",
+        "mac": "⇧ ⌘ ↑ / ⇧ ⌘ ↓",
+        "pc": "Ctrl + Shift + ↑ / Ctrl + Shift + ↓",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "折叠或展开该部分（在标题中）或折叠块",
+        "mac": "⌥ ⌘ ↵",
+        "pc": "Ctrl + Alt + Enter",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "行内公式：写在两个美元符号之间",
+        "mac": "$x^2$",
+        "pc": "$x^2$",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "公式块：在空行中输入 $$，然后按空格键或 Enter 键",
+        "mac": "$$",
+        "pc": "$$",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "在公式对话框中插入或保存（行内公式：也可按 Enter 键）",
+        "mac": "⌘ ↵",
+        "pc": "Ctrl + Enter",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "撤销 / 重做",
+        "mac": "⌘ Z / ⇧ ⌘ Z",
+        "pc": "Ctrl + Z / Ctrl + Shift + Z",
+        "area": "编辑器"
+      }
+    },
+    {
+      "cells": {
+        "title": "显示答案；显示后：好或建议的评分",
+        "mac": "Space / ↵",
+        "pc": "Space / ↵",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "重来 / 困难 / 好 / 简单",
+        "mac": "1 / 2 / 3 / 4",
+        "pc": "1 / 2 / 3 / 4",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "多项选择：选择答案",
+        "mac": "A / … / E",
+        "pc": "A / … / E",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "显示提示",
+        "mac": "H",
+        "pc": "H",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "撤销上一次评分",
+        "mac": "Z / ⌘ Z",
+        "pc": "Z / Ctrl + Z",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "结束学习",
+        "mac": "Esc",
+        "pc": "Esc",
+        "area": "抽认卡"
+      }
+    },
+    {
+      "cells": {
+        "title": "下一张幻灯片",
+        "mac": "→ / ↓ / Space / ↵ / Page Down",
+        "pc": "→ / ↓ / Space / ↵ / Page Down",
+        "area": "演示"
+      }
+    },
+    {
+      "cells": {
+        "title": "上一张幻灯片",
+        "mac": "← / ↑ / ⌫ / Page Up",
+        "pc": "← / ↑ / Backspace / Page Up",
+        "area": "演示"
+      }
+    },
+    {
+      "cells": {
+        "title": "第一张/最后一张幻灯片",
+        "mac": "Home / End",
+        "pc": "Home / End",
+        "area": "演示"
+      }
+    },
+    {
+      "cells": {
+        "title": "结束演示",
+        "mac": "Esc",
+        "pc": "Esc",
+        "area": "演示"
       }
     }
   ]

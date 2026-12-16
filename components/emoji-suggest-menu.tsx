@@ -45,7 +45,6 @@ export default function EmojiSuggestMenu({
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [trigger.query]);
   const chosen = Math.min(active, Math.max(0, items.length - 1));
-  const nameOf = (entry: EmojiEntry) => (locale === "de" ? entry.label : entry.labelEn);
   const pick = (index: number) => {
     const entry = items[index];
     if (entry) controller.insert(entry.emoji);
@@ -141,8 +140,8 @@ export default function EmojiSuggestMenu({
             id={`${id}-${index}`}
             data-index={index}
             aria-selected={index === chosen}
-            aria-label={`${entry.emoji} ${nameOf(entry)}`}
-            title={entry.shortcodes[0] ? `${nameOf(entry)} :${entry.shortcodes[0]}:` : nameOf(entry)}
+            aria-label={`${entry.emoji} ${entry.label}`}
+            title={entry.shortcodes[0] ? `${entry.label} :${entry.shortcodes[0]}:` : entry.label}
             onMouseMove={() => index !== chosen && setActive(index)}
             onClick={() => pick(index)}
           >
@@ -151,7 +150,7 @@ export default function EmojiSuggestMenu({
         ))}
       </div>
       <p className="emoji-suggest-name" aria-live="polite">
-        <span>{nameOf(selected)}</span>
+        <span>{selected.label}</span>
         {selected.shortcodes[0] && <code>:{selected.shortcodes[0]}:</code>}
       </p>
     </div>,

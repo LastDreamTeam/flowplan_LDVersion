@@ -34,7 +34,7 @@ export const defaultFields = (tr: Translate): Field[] => [
   { id: "title", name: tr("Aufgabe", "Task"), type: "text" },
   {
     id: "status",
-    name: "Status",
+    name: tr("Status", "Status"),
     type: "select",
     options: [tr("Nicht begonnen", "Not started"), tr("In Arbeit", "In progress"), tr("Erledigt", "Done")],
   },
@@ -48,16 +48,16 @@ export const defaultFields = (tr: Translate): Field[] => [
   { id: "assignee", name: tr("Verantwortlich", "Assignee"), type: "person" },
   {
     id: "tags",
-    name: "Tags",
+    name: tr("Tags", "Tags"),
     type: "multiselect",
-    options: ["Design", tr("Produkt", "Product"), tr("Entwicklung", "Engineering")],
+    options: [tr("Design", "Design"), tr("Produkt", "Product"), tr("Entwicklung", "Engineering")],
   },
 ];
 export const defaultViews = (tr: Translate): View[] => [
   { id: "table", name: tr("Alle Aufgaben", "All tasks"), type: "table", filters: [], sorts: [] },
   {
     id: "board",
-    name: "Board",
+    name: tr("Board", "Board"),
     type: "board",
     filters: [],
     sorts: [],
@@ -74,7 +74,7 @@ export const defaultViews = (tr: Translate): View[] => [
   { id: "gallery", name: tr("Galerie", "Gallery"), type: "gallery", filters: [], sorts: [], gallery: newGallery },
   {
     id: "timeline",
-    name: "Timeline",
+    name: tr("Timeline", "Timeline"),
     type: "timeline",
     filters: [],
     sorts: [],
@@ -98,7 +98,7 @@ export function flashcardsSetup(tr: Translate) {
     fields: [
       { id: "title", name: tr("Vorderseite", "Front"), type: "text" },
       { id: "back", name: tr("Rückseite", "Back"), type: "text" },
-      { id: "tags", name: "Tags", type: "multiselect", options: [] },
+      { id: "tags", name: tr("Tags", "Tags"), type: "multiselect", options: [] },
       {
         id: "type",
         name: tr("Kartentyp", "Card type"),
@@ -126,7 +126,7 @@ function setupOf(kind: DatabaseKind, tr: Translate): { fields: Field[]; views: V
     return {
       fields: [
         { id: "title", name: tr("Titel", "Title"), type: "text" },
-        { id: "tags", name: "Tags", type: "multiselect", options: [] },
+        { id: "tags", name: tr("Tags", "Tags"), type: "multiselect", options: [] },
         { id: "created", name: tr("Erstellt", "Created"), type: "created_at" },
         { id: "edited", name: tr("Bearbeitet", "Edited"), type: "updated_at" },
       ],
@@ -140,7 +140,7 @@ function setupOf(kind: DatabaseKind, tr: Translate): { fields: Field[]; views: V
   if (kind === "contacts") return contactsSetup(tr);
   if (kind === "empty")
     return {
-      fields: [{ id: "title", name: "Name", type: "text" }],
+      fields: [{ id: "title", name: tr("Name", "Name"), type: "text" }],
       views: [{ id: "table", name: tr("Tabelle", "Table"), type: "table", filters: [], sorts: [] }],
     };
   return { fields: defaultFields(tr), views: defaultViews(tr) };
@@ -148,11 +148,11 @@ function setupOf(kind: DatabaseKind, tr: Translate): { fields: Field[]; views: V
 export function contactsSetup(tr: Translate): { fields: Field[]; views: View[]; recordLayout: object } {
   return {
     fields: [
-      { id: F.title, name: "Name", type: "text" },
+      { id: F.title, name: tr("Name", "Name"), type: "text" },
       { id: F.firstName, name: tr("Vorname", "First name"), type: "text" },
       { id: F.lastName, name: tr("Nachname", "Last name"), type: "text" },
       { id: F.company, name: tr("Firma", "Company"), type: "text" },
-      { id: F.position, name: "Position", type: "text" },
+      { id: F.position, name: tr("Position", "Position||job"), type: "text" },
       { id: F.email, name: tr("E-Mail", "E-mail"), type: "email" },
       { id: F.phone, name: tr("Telefon", "Phone"), type: "phone" },
       { id: F.mobile, name: tr("Mobil", "Mobile"), type: "phone" },
@@ -161,7 +161,7 @@ export function contactsSetup(tr: Translate): { fields: Field[]; views: View[]; 
       { id: F.city, name: tr("Ort", "City"), type: "text" },
       { id: F.country, name: tr("Land", "Country"), type: "text" },
       { id: F.birthday, name: tr("Geburtstag", "Birthday"), type: "date" },
-      { id: F.tags, name: "Tags", type: "multiselect", options: [] },
+      { id: F.tags, name: tr("Tags", "Tags"), type: "multiselect", options: [] },
     ],
     views: [
       {

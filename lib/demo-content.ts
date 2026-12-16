@@ -84,12 +84,12 @@ async function setBoard(pageId: string, drafts: (Partial<WhiteboardItem> & { id:
 
 export async function seedDemoShowcase(workspace: string, space: string, user: string) {
   // ---- Team (relation target) -------------------------------------------
-  const team = await createPage(workspace, space, user, "Team", "database");
+  const team = await createPage(workspace, space, user, ct("Team", "Team"), "database");
   await setDatabase(
     team,
     [
-      { id: "title", name: "Name", type: "text" },
-      { id: "role", name: ct("Rolle", "Role"), type: "select", options: ["Design", ct("Entwicklung", "Engineering"), ct("Produkt", "Product")] },
+      { id: "title", name: ct("Name", "Name"), type: "text" },
+      { id: "role", name: ct("Rolle", "Role"), type: "select", options: [ct("Design", "Design"), ct("Entwicklung", "Engineering"), ct("Produkt", "Product")] },
       { id: "rate", name: ct("Stundensatz", "Hourly rate"), type: "number", format: "eur" },
       { id: "email", name: ct("E-Mail", "Email"), type: "email" },
     ],
@@ -97,28 +97,28 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
     "👥",
   );
   const people = await mapAsync([
-    ["Mara Klein", "Design", 85, "mara@example.com"],
+    ["Mara Klein", ct("Design", "Design"), 85, "mara@example.com"],
     ["Jonas Weber", ct("Entwicklung", "Engineering"), 95, "jonas@example.com"],
     ["Aylin Demir", ct("Produkt", "Product"), 90, "aylin@example.com"],
   ], async ([name, role, rate, email], i) => await addRow(team, user, i, { title: name, role, rate, email }));
 
   // ---- Projects: every view, relation, rollup, formula --------------------
   const projects = await createPage(workspace, space, user, ct("Projekte", "Projects"), "database");
-  const [idea, doing, review, done] = [ct("Idee", "Idea"), ct("In Arbeit", "In progress"), "Review", ct("Erledigt", "Done")];
+  const [idea, doing, review, done] = [ct("Idee", "Idea"), ct("In Arbeit", "In progress"), ct("Review", "Review"), ct("Erledigt", "Done")];
   const [high, medium, low] = [ct("Hoch", "High"), ct("Mittel", "Medium"), ct("Niedrig", "Low")];
   const tech = ct("Technik", "Engineering");
   const fields: Field[] = [
     { id: "title", name: ct("Aufgabe", "Task"), type: "text" },
-    { id: "status", name: "Status", type: "select", options: [idea, doing, review, done] },
+    { id: "status", name: ct("Status", "Status"), type: "select", options: [idea, doing, review, done] },
     { id: "priority", name: ct("Priorität", "Priority"), type: "select", options: [high, medium, low] },
-    { id: "start", name: "Start", type: "date" },
+    { id: "start", name: ct("Start", "Start"), type: "date" },
     { id: "due", name: ct("Fällig", "Due"), type: "date" },
     { id: "assignee", name: ct("Verantwortlich", "Assignee"), type: "person" },
-    { id: "tags", name: "Tags", type: "multiselect", options: ["Design", tech, "Marketing"] },
+    { id: "tags", name: ct("Tags", "Tags"), type: "multiselect", options: [ct("Design", "Design"), tech, ct("Marketing", "Marketing")] },
     { id: "plan", name: ct("Geplant (h)", "Planned (h)"), type: "number" },
     { id: "hours", name: ct("Aufwand (h)", "Effort (h)"), type: "number" },
     { id: "done", name: ct("Abgenommen", "Approved"), type: "checkbox" },
-    { id: "team", name: "Team", type: "relation", relationPage: team },
+    { id: "team", name: ct("Team", "Team"), type: "relation", relationPage: team },
     { id: "rate", name: ct("Stundensatz Team", "Team hourly rate"), type: "rollup", relationField: "team", rollupField: "rate", aggregate: "average" },
     { id: "cost", name: ct("Kosten", "Cost"), type: "formula", formula: ct('round(prop("Aufwand (h)") * prop("Stundensatz Team"), 0)', 'round(prop("Effort (h)") * prop("Team hourly rate"), 0)'), format: "eur" },
     { id: "files", name: ct("Anhänge", "Attachments"), type: "files" },
@@ -128,12 +128,12 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
     fields,
     [
       view("table", ct("Tabelle", "Table"), "table", { calculations: { hours: "sum", cost: "sum", done: "percent_checked" } }),
-      view("board", "Board", "board", { groupBy: "status" }),
+      view("board", ct("Board", "Board"), "board", { groupBy: "status" }),
       view("calendar", ct("Kalender", "Calendar"), "calendar", { dateField: "due" }),
-      view("timeline", "Timeline", "timeline", { dateField: "start", endDateField: "due" }),
+      view("timeline", ct("Timeline", "Timeline"), "timeline", { dateField: "start", endDateField: "due" }),
       view("gallery", ct("Galerie", "Gallery"), "gallery"),
       view("list", ct("Liste", "List"), "list", { groupBy: "priority" }),
-      view("feed", "Feed", "feed"),
+      view("feed", ct("Feed", "Feed"), "feed"),
       view("chart", ct("Diagramm", "Chart"), "chart", {
         chart: {
           kind: "bar",
@@ -155,12 +155,12 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
   // Planned hours per entry, compared with the actual effort in the chart.
   const planned = [20, 18, 8, 10, 6, 12];
   const projectRows: [string, string, string, number, number, string[], number, boolean, number[], string][] = [
-    [ct("Neues Onboarding gestalten", "Design the new onboarding"), doing, high, -4, 6, ["Design"], 16, false, [0, 2], ct("<h2>Ziel</h2><p>Neue Personen finden sich in fünf Minuten zurecht.</p>", "<h2>Goal</h2><p>New people find their way around in five minutes.</p>") + "<ul data-type=\"taskList\">" + task(ct("Interviews auswerten", "Analyse the interviews"), true) + task(ct("Entwürfe testen", "Test the drafts")) + "</ul>"],
+    [ct("Neues Onboarding gestalten", "Design the new onboarding"), doing, high, -4, 6, [ct("Design", "Design")], 16, false, [0, 2], ct("<h2>Ziel</h2><p>Neue Personen finden sich in fünf Minuten zurecht.</p>", "<h2>Goal</h2><p>New people find their way around in five minutes.</p>") + "<ul data-type=\"taskList\">" + task(ct("Interviews auswerten", "Analyse the interviews"), true) + task(ct("Entwürfe testen", "Test the drafts")) + "</ul>"],
     [ct("Suche beschleunigen", "Speed up search"), review, high, -8, 1, [tech], 24, false, [1], ct("<p>Messung vorher: 420 ms, nachher: 90 ms.</p>", "<p>Measured before: 420 ms, after: 90 ms.</p>")],
-    [ct("Newsletter im Herbst", "Autumn newsletter"), idea, medium, 5, 12, ["Marketing"], 6, false, [2], ""],
-    [ct("Designsystem dokumentieren", "Document the design system"), done, medium, -20, -10, ["Design"], 12, true, [0], ct("<blockquote><p>Ein Akzent, warmes Papier, dunkle Tinte.</p></blockquote>", "<blockquote><p>One accent, warm paper, dark ink.</p></blockquote>")],
+    [ct("Newsletter im Herbst", "Autumn newsletter"), idea, medium, 5, 12, [ct("Marketing", "Marketing")], 6, false, [2], ""],
+    [ct("Designsystem dokumentieren", "Document the design system"), done, medium, -20, -10, [ct("Design", "Design")], 12, true, [0], ct("<blockquote><p>Ein Akzent, warmes Papier, dunkle Tinte.</p></blockquote>", "<blockquote><p>One accent, warm paper, dark ink.</p></blockquote>")],
     [ct("Offline-Modus testen", "Test offline mode"), doing, low, -1, 9, [tech], 8, false, [1], ""],
-    [ct("Preisseite überarbeiten", "Rework the pricing page"), idea, low, 10, 20, ["Marketing", "Design"], 10, false, [0, 2], ""],
+    [ct("Preisseite überarbeiten", "Rework the pricing page"), idea, low, 10, 20, [ct("Marketing", "Marketing"), ct("Design", "Design")], 10, false, [0, 2], ""],
   ];
   const projectIds = await mapAsync(projectRows, async ([title, status, priority, start, due, tags, hours, done, members, content], i) =>
     await addRow(
@@ -192,16 +192,16 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
     { id: "n3", type: "sticky", x: 30, y: 240, w: 180, h: 160, text: ct("Klick mich: verdeckte Antwort", "Click me: hidden answer"), fill: "#d0bfff", fontSize: 16, covered: true },
     { id: "s1", type: "shape", shape: "rounded", x: 640, y: 80, w: 200, h: 90, text: ct("Suche", "Search"), fill: "#d3f9d8" },
     { id: "s2", type: "shape", shape: "diamond", x: 880, y: 60, w: 160, h: 130, text: "Test?", fill: "#fff3bf" },
-    { id: "s3", type: "shape", shape: "ellipse", x: 740, y: 260, w: 200, h: 100, text: "Release", fill: "#e5dbff" },
+    { id: "s3", type: "shape", shape: "ellipse", x: 740, y: 260, w: 200, h: 100, text: ct("Release", "Release"), fill: "#e5dbff" },
     { id: "c1", type: "connector", x: 0, y: 0, w: 0, h: 0, from: { id: "s1", x: 0, y: 0 }, to: { id: "s2", x: 0, y: 0 }, endArrow: true, route: "curved" },
     { id: "c2", type: "connector", x: 0, y: 0, w: 0, h: 0, from: { id: "s2", x: 0, y: 0 }, to: { id: "s3", x: 0, y: 0 }, endArrow: true, route: "elbow" },
     { id: "t1", type: "text", x: 0, y: 460, w: 700, h: 60, text: ct("Tipp: V wählt aus, N setzt Zettel, L verbindet – und die Cursor der anderen siehst du live.", "Tip: V selects, N adds a note, L connects – and you see the others' cursors live."), fontSize: 18 },
     { id: "e1", type: "emoji", x: 1120, y: 20, w: 80, h: 80, emoji: "🎯", stamps: { [user]: "⭐" } },
     // Stamps on a note, a mind map (Tab adds branches), a symbol and a live
     // record card.
-    { id: "m0", type: "shape", shape: "rounded", x: 0, y: 600, w: 180, h: 64, text: "Launch", fill: "#dbe4ff", stroke: "#1f2937", strokeWidth: 2 },
-    { id: "m1", type: "shape", shape: "rounded", x: 260, y: 520, w: 160, h: 56, text: "Marketing", fill: "#ffffff", stroke: "#1f2937", strokeWidth: 2 },
-    { id: "m2", type: "shape", shape: "rounded", x: 260, y: 600, w: 160, h: 56, text: "Support", fill: "#ffffff", stroke: "#1f2937", strokeWidth: 2 },
+    { id: "m0", type: "shape", shape: "rounded", x: 0, y: 600, w: 180, h: 64, text: ct("Launch", "Launch"), fill: "#dbe4ff", stroke: "#1f2937", strokeWidth: 2 },
+    { id: "m1", type: "shape", shape: "rounded", x: 260, y: 520, w: 160, h: 56, text: ct("Marketing", "Marketing"), fill: "#ffffff", stroke: "#1f2937", strokeWidth: 2 },
+    { id: "m2", type: "shape", shape: "rounded", x: 260, y: 600, w: 160, h: 56, text: ct("Support", "Support"), fill: "#ffffff", stroke: "#1f2937", strokeWidth: 2 },
     { id: "m3", type: "shape", shape: "rounded", x: 260, y: 680, w: 160, h: 56, text: ct("Dokumentation", "Documentation"), fill: "#ffffff", stroke: "#1f2937", strokeWidth: 2 },
     { id: "k1", type: "connector", x: 0, y: 0, w: 0, h: 0, from: { id: "m0", x: 180, y: 632 }, to: { id: "m1", x: 260, y: 548 }, endArrow: false, route: "curved", stroke: "#868e96" },
     { id: "k2", type: "connector", x: 0, y: 0, w: 0, h: 0, from: { id: "m0", x: 180, y: 632 }, to: { id: "m2", x: 260, y: 628 }, endArrow: false, route: "curved", stroke: "#868e96" },
@@ -212,7 +212,7 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
   ]);
 
   // ---- Journal with yesterday's open tasks --------------------------------
-  const journal = await createPage(workspace, space, user, "Journal", "journal");
+  const journal = await createPage(workspace, space, user, ct("Journal", "Journal"), "journal");
   const yesterday = await createPage(workspace, space, user, dayTitle(day(-1)), "document", journal);
   await run("UPDATE pages SET journal_date=?,icon='day',position=? WHERE id=?", day(-1), -Number(day(-1).replaceAll("-", "")), yesterday);
   await setDocument(
@@ -259,15 +259,15 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
 
   // ---- Knowledge with sub pages from templates -----------------------------
   const knowledge = await createPage(workspace, space, user, ct("Wissen", "Knowledge"), "document");
-  const faq = await createPage(workspace, space, user, "FAQ", "document", knowledge);
+  const faq = await createPage(workspace, space, user, ct("FAQ", "FAQ"), "document", knowledge);
   await applyStarterTemplate(faq, user, "faq");
   const howto = await createPage(workspace, space, user, ct("Anleitung", "How-to guide"), "document", knowledge);
   await applyStarterTemplate(howto, user, "howto");
   await setDocument(
     knowledge,
     ct(
-      `<p>Wissen wächst als Seitenbaum: ${link(faq, "FAQ")} und ${link(howto, ct("Anleitung", "How-to guide"))} sind Unterseiten dieser Seite und stammen aus der Vorlagengalerie.</p>`,
-      `<p>Knowledge grows as a page tree: ${link(faq, "FAQ")} and ${link(howto, ct("Anleitung", "How-to guide"))} are sub-pages of this page and come from the template gallery.</p>`,
+      `<p>Wissen wächst als Seitenbaum: ${link(faq, ct("FAQ", "FAQ"))} und ${link(howto, ct("Anleitung", "How-to guide"))} sind Unterseiten dieser Seite und stammen aus der Vorlagengalerie.</p>`,
+      `<p>Knowledge grows as a page tree: ${link(faq, ct("FAQ", "FAQ"))} and ${link(howto, ct("Anleitung", "How-to guide"))} are sub-pages of this page and come from the template gallery.</p>`,
     ),
     "📚",
   );
@@ -284,7 +284,7 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
       "<p>📌 <strong>Synced:</strong> this note sits in the editor tour and on the welcome page. Change it in one place – it changes everywhere.</p>",
     ),
   );
-  const linkedViews = JSON.stringify([view("linked-board", "Board", "board", { groupBy: "status" })]);
+  const linkedViews = JSON.stringify([view("linked-board", ct("Board", "Board"), "board", { groupBy: "status" })]);
   const guest = ct("Demo-Gast", "Demo guest");
   const suggestion = (kind: "delete" | "insert", text: string) =>
     `<span data-suggestion="${kind}" data-suggestion-id="demo1" data-suggestion-author="${esc(user)}" data-suggestion-name="${guest}" data-suggestion-at="${Date.now()}">${text}</span>`;
@@ -372,7 +372,7 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
   const [tourName, projectsName, journalName, knowledgeName] = [
     ct("Editor-Rundgang", "Editor tour"),
     ct("Projekte", "Projects"),
-    "Journal",
+    ct("Journal", "Journal"),
     ct("Wissen", "Knowledge"),
   ];
   await setDocument(
@@ -382,11 +382,11 @@ export async function seedDemoShowcase(workspace: string, space: string, user: s
       "<p>This is your own demo workspace. Try everything – it is deleted as soon as you end the demo.</p>",
     ) +
       `<div data-synced-block="${synced}"></div>` +
-      `<aside data-callout="true"><p>👉 ${ct("Lieblingsstellen", "Favourite spots")}: ${link(tour, tourName)}, ${link(projects, projectsName)} (${ct("neun Ansichten", "nine views")}), ${link(board, "Whiteboard")} ${ct("und", "and")} ${link(journal, journalName)}.</p></aside>` +
+      `<aside data-callout="true"><p>👉 ${ct("Lieblingsstellen", "Favourite spots")}: ${link(tour, tourName)}, ${link(projects, projectsName)} (${ct("neun Ansichten", "nine views")}), ${link(board, ct("Whiteboard", "Whiteboard"))} ${ct("und", "and")} ${link(journal, journalName)}.</p></aside>` +
       ct("<h2>Was du hier findest</h2>", "<h2>What you find here</h2>") +
       `<ul><li><p>${link(tour, tourName)} – ${ct("alle Blöcke: Aufgaben, Code, Formeln, Diagramme, Spalten, Spoiler, Einbettungen.", "every block: tasks, code, formulas, diagrams, columns, spoilers, embeds.")}</p></li>` +
-      `<li><p>${link(projects, projectsName)} – ${ct("Tabelle, Board, Kalender, Timeline, Galerie, Liste, Feed, Diagramm und Formular; mit Relation zu", "table, board, calendar, timeline, gallery, list, feed, chart and form; with a relation to")} ${link(team, "Team")}, ${ct("Rollup und Formel.", "a rollup and a formula.")}</p></li>` +
-      `<li><p>${link(board, "Whiteboard")} – ${ct("Rahmen, Zettel, Formen, Verbindungen und ein verdeckter Zettel.", "frames, notes, shapes, connectors and a hidden note.")}</p></li>` +
+      `<li><p>${link(projects, projectsName)} – ${ct("Tabelle, Board, Kalender, Timeline, Galerie, Liste, Feed, Diagramm und Formular; mit Relation zu", "table, board, calendar, timeline, gallery, list, feed, chart and form; with a relation to")} ${link(team, ct("Team", "Team"))}, ${ct("Rollup und Formel.", "a rollup and a formula.")}</p></li>` +
+      `<li><p>${link(board, ct("Whiteboard", "Whiteboard"))} – ${ct("Rahmen, Zettel, Formen, Verbindungen und ein verdeckter Zettel.", "frames, notes, shapes, connectors and a hidden note.")}</p></li>` +
       `<li><p>${link(journal, journalName)} – ${ct("die offenen Aufgaben von gestern sind heute schon da.", "yesterday's open tasks are already here today.")}</p></li>` +
       `<li><p>${link(knowledge, knowledgeName)} – ${ct("Unterseiten aus der Vorlagengalerie.", "sub-pages from the template gallery.")}</p></li></ul>` +
       ct("<h2>Probier das</h2>", "<h2>Try this</h2>") +

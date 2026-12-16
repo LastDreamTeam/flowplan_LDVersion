@@ -1,10 +1,11 @@
-// The template catalog in the reader's language (same keys in both). The
+// The template catalog in the reader's language (same keys in each). The
 // options of the templates' databases come with their colours (#868), as
 // options created by hand do.
 import type { Locale } from "./i18n";
 import { colorOptions } from "./option-colors";
 import { templateCatalog, type CatalogTemplate } from "./template-catalog";
 import { templateCatalogEn } from "./template-catalog-en";
+import { templateCatalogZh } from "./template-catalog-zh";
 
 const colored = new Map<Locale, Record<string, CatalogTemplate>>();
 const withColors = (catalog: Record<string, CatalogTemplate>) =>
@@ -22,6 +23,10 @@ const withColors = (catalog: Record<string, CatalogTemplate>) =>
 
 export const catalogFor = (locale: Locale): Record<string, CatalogTemplate> => {
   let catalog = colored.get(locale);
-  if (!catalog) colored.set(locale, (catalog = withColors(locale === "de" ? templateCatalog : templateCatalogEn)));
+  if (!catalog) {
+    const source = locale === "de" ? templateCatalog : locale === "zh" ? templateCatalogZh : templateCatalogEn;
+    catalog = withColors(source);
+    colored.set(locale, catalog);
+  }
   return catalog;
 };

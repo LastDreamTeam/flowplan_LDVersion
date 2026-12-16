@@ -25,16 +25,24 @@ test("the AI's reading lines quote titles the English way in English (#755)", ()
   assert.equal(readItemText({ kind: "search", title: "x" }, en, true), "Search “x”");
 });
 
-test("the sample diagrams are German only in German and parse the same in both (#774)", () => {
+test("the German, English and Chinese diagram samples keep the same structure (#774)", () => {
   for (const [kind, example] of Object.entries(DIAGRAM_EXAMPLES)) {
     assert.doesNotMatch(example.english, GERMAN, kind);
     assert.deepEqual(diagramExample(kind, "de"), [example.source, example.german]);
-    for (const language of ["en", "fr", "pl", "pt", "ru", "zh"]) assert.deepEqual(diagramExample(kind, language), [example.source, example.english]);
+    for (const language of ["en", "fr", "pl", "pt", "ru", "zh-Hant"]) assert.deepEqual(diagramExample(kind, language), [example.source, example.english]);
+    assert.deepEqual(diagramExample(kind, "zh"), [example.source, example.chinese]);
+    assert.match(example.chinese, /\p{Script=Han}/u);
+    const { diagram: chinese, skipped } = parseDiagramText(example.chinese, example.source);
+    assert.deepEqual(skipped, [], kind);
     const german = parseDiagramText(example.german, example.source).diagram;
     const english = parseDiagramText(example.english, example.source).diagram;
     assert.equal(english.kind, german.kind, kind);
     const count = (d: typeof german) => (d.kind === "sequence" ? d.participants.length : d.nodes.length);
     assert.equal(count(english), count(german), kind);
+    assert.equal(chinese.kind, english.kind, kind);
+    assert.equal(count(chinese), count(english), kind);
+    const connections = (d: typeof german) => (d.kind === "sequence" ? d.events.length : d.edges.length);
+    assert.equal(connections(chinese), connections(english), kind);
   }
   assert.equal(diagramExample("nope", "en"), null);
 });
