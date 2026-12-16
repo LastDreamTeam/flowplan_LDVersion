@@ -12,11 +12,13 @@ Flowplan is available in {{facts.languages|word}} languages: **German, English, 
 
 ## Choosing a language
 
-Flowplan follows your browser's language; languages Flowplan does not know show English. Under **Settings → Appearance & language → Language** you pick a language (with its flag) from the list – it then applies on all devices, also to e-mails and push notifications; **Automatic (follows the browser)** undoes the choice and picks English (US) for browsers set to US English (`en-US`), English for other English browsers. On the sign-in page the small button in the footer (e.g. **🇬🇧 EN**) opens a menu with all languages.
+Flowplan LD opens in **Simplified Chinese** (`zh`) on a new device. The language menu on the sign-in page (**🇨🇳 ZH**) remembers your choice in this browser. Set a language under **Settings → Appearance & language → Language** to use it across all devices, including e-mails and push notifications.
 
-Chinese browsers set to Taiwan, Hong Kong or Macau (`zh-TW`, `zh-HK`, `zh-MO`) or to Traditional script (`zh-Hant`) get Simplified Chinese while the [Traditional Chinese translation](#traditional-chinese) is in progress – until then you pick Traditional Chinese (with dates and numbers in `zh-Hant-TW`) yourself in the language menu. Once it is done, these browsers get it automatically. Other Chinese browsers (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) get Simplified Chinese. {since=0.14.2}
+Choosing **Automatic (follows the browser)** clears the fixed profile language and follows this device’s browser. A US English browser (`en-US`) then gets English (US). Other English browsers and unsupported languages get English.
 
-Spanish (Español) is a neutral Spanish for Spain and Latin America, using “tú”. Every Spanish browser gets it, whatever its region (`es`, `es-ES`, `es-MX`, `es-419` …). {since=0.15.0}
+In automatic mode, Chinese browsers set to Taiwan, Hong Kong or Macau (`zh-TW`, `zh-HK`, `zh-MO`) or to Traditional script (`zh-Hant`) get Simplified Chinese while the [Traditional Chinese translation](#traditional-chinese) is in progress – until then you pick Traditional Chinese (with dates and numbers in `zh-Hant-TW`) yourself in the language menu. Once it is done, these browsers get it automatically. Other Chinese browsers (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) get Simplified Chinese. {since=0.14.2}
+
+Spanish (Español) is a neutral Spanish for Spain and Latin America, using “tú”. Automatic mode selects it for every Spanish browser, whatever its region (`es`, `es-ES`, `es-MX`, `es-419` …). {since=0.15.0}
 
 Dates, times and numbers follow the language (French: `fr-FR`, e.g. “15 oct. 2026” and “2 400,5”; Chinese: `zh-CN`, e.g. “2026年10月15日”; Russian: `ru-RU`, e.g. “15 окт. 2026 г.” and “2 400,5”; Polish: `pl-PL`; Portuguese: `pt-PT`; Spanish: `es-ES`, e.g. “15 oct 2026” and “2400,5” {since=0.15.0}). Calculations in notes use the decimal comma in French, Polish, Portuguese, Russian and Spanish as well. Calendars start the week on Sunday in English (US) and on Monday in every other language – unless the view sets its own week start.
 
@@ -89,7 +91,7 @@ German and English sit side by side in the code. Every further language is a **c
 
 :::
 
-The language then appears in the choice on the sign-in page and in the profile, and browsers in that language get it automatically.
+The language then appears in the choice on the sign-in page and in the profile, and browsers in that language get it in automatic mode.
 
 ## Keeping catalogues up to date
 

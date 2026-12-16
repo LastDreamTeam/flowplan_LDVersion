@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>
-  <a href="https://flowplan.org">
+  <a href="https://github.com/LastDreamTeam/flowplan_LDVersion">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
       <img src=".github/assets/logo-light.svg" alt="Flowplan" width="300">
@@ -9,615 +9,314 @@
   </a>
 </h1>
 
-🇩🇪 [Deutsch](README.de.md) · 🇬🇧 **English**
+**简体中文 · LD 版**　|　[English · 上游原文](README.en.md)　|　[Deutsch](README.de.md)
 
-**Open-source alternative to Notion and Confluence** – documents, databases, whiteboards and a daily journal for teams, self-hosted in one container or hosted in Germany.
+**把文档、项目、数据库、白板和日记放进同一棵页面树。**<br>
+团队可以在一处写方案、跟进任务、协作评审，也可以在自己的服务器上保存全部数据。
 
-### [Demo](https://flowplan.org/en/demo) · [Docs](https://docs.flowplan.org/en) · [Install](https://docs.flowplan.org/en/installation)
+[快速安装](#快速安装) · [更新与回退](#更新与回退) · [功能演示](#功能演示) · [接入 AI 助手](#接入-ai-助手) · [中文入门指南](docs/content/docs/zh/first-steps.md)
 
-[![CI](https://github.com/yannicschuller/flowplan/actions/workflows/ci.yml/badge.svg)](https://github.com/yannicschuller/flowplan/actions/workflows/ci.yml)
-[![Docker image](https://github.com/yannicschuller/flowplan/actions/workflows/docker.yml/badge.svg)](https://github.com/yannicschuller/flowplan/pkgs/container/flowplan)
-[![Release](https://img.shields.io/github/v/release/yannicschuller/flowplan?color=3b3fd8)](https://github.com/yannicschuller/flowplan/releases)
-[![Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyannicschuller%2Fflowplan-status%2Fstatus-data%2Fbadge.json&cacheSeconds=300)](https://status.flowplan.org)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-3b3fd8.svg)](LICENSE)
-<br>
-[![Stars](https://img.shields.io/github/stars/yannicschuller/flowplan?color=3b3fd8)](https://github.com/yannicschuller/flowplan/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/bCEdB6MPrR)
-[![Sponsor](https://img.shields.io/github/sponsors/yannicschuller?logo=githubsponsors&label=sponsor&color=ea4aaa)](https://github.com/sponsors/yannicschuller)
+[![LD 发行版](https://img.shields.io/github/v/release/LastDreamTeam/flowplan_LDVersion?label=LD&color=3b3fd8)](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/latest)
+[![许可证 AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-3b3fd8.svg)](LICENSE)
+[![Flowplan 上游](https://img.shields.io/badge/上游-Flowplan-345374)](https://github.com/yannicschuller/flowplan)
 
-<br>
-
-<img src=".github/assets/readme/hero.gif" alt="Writing in a page with the slash menu – a heading and a checklist – while a colleague edits along; switching a database from table to board to calendar; a whiteboard with sticky notes and connectors" width="100%">
-
-[Website](https://flowplan.org) · [Hosted version](https://app.flowplan.org) · [Discord](https://discord.gg/bCEdB6MPrR) · [Changelog](CHANGELOG.md)
+<img src=".github/assets/readme/hero.gif" alt="多人编辑项目文档，再将同一组任务切换到看板和日历，最后在白板上画出流程" width="100%">
 
 </div>
 
-## Contents
+## LD 版有什么不同
 
-- [At a glance](#at-a-glance)
-- [Quick start](#quick-start) · [Deploy](#deploy)
-- [Features](#features) · [Screenshots](#screenshots) · [How Flowplan compares](#how-flowplan-compares) · [Private by design](#private-by-design)
-- A closer look: [Write](#write-and-think) · [Databases](#organise-with-databases) · [Flashcards](#learn-with-flashcards) · [AI](#ai-optional) · [Whiteboards and journal](#whiteboards-and-a-journal) · [Handwriting](#handwriting-and-notebooks) · [Home page](#a-home-page-of-your-own) · [Together](#together-everywhere)
-- [For admins and integrations](#for-admins-and-integrations): [architecture](#architecture), [system requirements](#system-requirements), [security](#security)
-- [FAQ](#faq)
-- [Development](#development)
-- [Community](#community): [help translate](#help-translate), [contributors](#contributors), [star history](#star-history)
-- [Support Flowplan](#support-flowplan)
+**默认使用简体中文。** LD 版沿用 Flowplan 原生多语言系统。登录页底部可以切换语言，登录后可在「设置 → 外观与语言 → 语言」调整。已明确选择的语言会保留。切换界面语言不会改写你的文档、字段名或记录。
 
-## At a glance
+| 入口 | 用途 |
+| --- | --- |
+| [`main_ld`](https://github.com/LastDreamTeam/flowplan_LDVersion/tree/main_ld) | 默认分支。中文本地化、功能维护、更新检查和发版都走这条分支。 |
+| [LD 发行版](https://github.com/LastDreamTeam/flowplan_LDVersion/releases) | 查看中文更新记录、下载发布文件并核对版本。生产部署可固定到具体发行标签。 |
+| [`main`](https://github.com/LastDreamTeam/flowplan_LDVersion/tree/main) | 每 6 小时由 [GitHub Actions](.github/workflows/ld-sync-upstream.yml) 快进同步 [Flowplan 上游](https://github.com/yannicschuller/flowplan)。上游改动经过评估和测试后才进入 LD 版。 |
 
-- **Everything in one page tree** – documents, databases with eleven views, whiteboards, notebooks for handwriting, a daily journal, projects with tickets and sprints, surveys, workflows and flashcards.
-- **Completely open source** under the AGPL-3.0 – no closed enterprise edition, no features behind a licence key.
-- **One container with SQLite** – nothing else to run, no external search service. For larger teams optionally [PostgreSQL](https://docs.flowplan.org/en/postgresql) and a [cluster](https://docs.flowplan.org/en/cluster) of several instances. Or hosted in Germany at [app.flowplan.org](https://app.flowplan.org).
-- **Optional AI** – off by default; admins switch it on per feature and per person, completely local with [Ollama](https://ollama.com) or with a key for OpenAI, Anthropic, Gemini or any OpenAI-compatible service. You decide which pages it may read.
-- **Private by design** – no tracking, permissions down to a single record, two-factor sign-in, encryption of files and backups with your own key.
-- **Your data stays portable** – Markdown with frontmatter, CSV and ZIP, scheduled exports to S3 or Git, import from Notion, AppFlowy, Obsidian, Jira and Trello.
+本文的安装命令从本仓库构建。英文原文、德文说明、[演示站](https://flowplan.org/en/demo)和[在线文档](https://docs.flowplan.org/en)由上游提供，其中的镜像、下载地址和默认设置可能与 LD 版不同。
 
-The interface is available in German, English, Spanish, French, Polish, Portuguese, Simplified Chinese and Russian, with Traditional Chinese in progress – further languages can be added as JSON catalogues ([help translate](#help-translate)); the documentation is in English and German.
+## 快速安装
 
-## Quick start
+### 在本机试用
 
-Try Flowplan on your own computer with a single command:
+准备 Git、Docker 和 Docker Compose v2。在新目录中运行以下命令。
 
 ```sh
-docker run -d --name flowplan -p 3000:3000 -v flowplan:/app/data -e APP_URL=http://localhost:3000 ghcr.io/yannicschuller/flowplan:latest
+git clone --branch main_ld https://github.com/LastDreamTeam/flowplan_LDVersion.git
+cd flowplan_LDVersion
+cp .env.example .env
+docker compose up -d --build flowplan
+docker compose ps
 ```
 
-Open <http://localhost:3000> and choose **Create account** – the first account administers the instance. `APP_URL` must be the address exactly as you type it in the browser: to reach Flowplan from another device or under a domain, change it (for example `-e APP_URL=https://flowplan.example.com`) and put a reverse proxy with HTTPS in front. All data lives in the `flowplan` volume.
+等容器启动后访问 [http://localhost:3000](http://localhost:3000)，单击「创建账户」。**第一个账户会成为实例管理员**。如已有配置文件，请沿用原来的 `.env`，不要覆盖它。
 
-<details>
-<summary><b>Docker Compose for a server</b> – volume, <code>APP_URL</code> and optional S3</summary>
+默认使用 SQLite。数据库、上传文件和密钥保存在容器挂载的 `/app/data` 数据卷内。同一 SQLite 数据目录只能由一个运行中的实例使用。首次构建会下载依赖、draw.io 和 PDF 所需的 CJK 字体。
 
-```yaml
-services:
-  flowplan:
-    image: ghcr.io/yannicschuller/flowplan:latest
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:3000:3000"   # a reverse proxy with HTTPS sits in front
-    environment:
-      APP_URL: https://flowplan.example.com
-      # Recommended: the first account only via https://flowplan.example.com/register?setup=<token>
-      # (openssl rand -hex 24), so nobody sets the instance up before you
-      # FLOWPLAN_SETUP_TOKEN: ...
-      # Optional: mirror files to S3 and back up the database continuously (Litestream)
-      # S3_BUCKET: flowplan
-      # S3_ENDPOINT: https://s3.example.com
-      # S3_REGION: eu-central-1
-      # S3_ACCESS_KEY_ID: ...
-      # S3_SECRET_ACCESS_KEY: ...
-      # Encrypts files in the bucket, backups and exports: openssl rand -base64 32
-      # FLOWPLAN_ENCRYPTION_KEY: ...
-    volumes:
-      - flowplan-data:/app/data
+### 在服务器上部署
 
-volumes:
-  flowplan-data:
-```
+1. 按上面的命令克隆仓库并准备 `.env`，先不要启动容器。
+2. 把 `APP_URL` 设为浏览器访问的完整地址，如 `https://flowplan.example.com`，末尾不加斜杠。设置 `FLOWPLAN_SETUP_TOKEN`，可用 `openssl rand -hex 24` 生成随机值。凭据只放在部署环境中。
+3. 用 `docker compose up -d --build flowplan` 启动。通过 `curl -fsS http://127.0.0.1:3000/api/health` 检查服务，再用 Nginx、Caddy 或其他反向代理提供 HTTPS。将域名转发到本机端口，按实际代理层数设置 `FLOWPLAN_TRUSTED_PROXIES`。
+4. 在私密窗口打开 `https://flowplan.example.com/register?setup=<初始令牌>`，创建管理员账户。妥善保护包含令牌的链接，避免写入公开日志。完成后清除初始令牌配置并重新创建容器。
+5. 在「设置 → 关于 Flowplan」核对运行版本和源码链接，检查登录、上传及备份是否可用。部署修改版时，用 `FLOWPLAN_SOURCE_URL` 指向对应提交的完整源码。
 
-`docker compose up -d`, then open your domain. Single sign-on, e-mail and every other setting are environment variables too – see [Configuration](https://docs.flowplan.org/en/configuration).
+参阅 [Compose 配置](compose.yaml)、[环境变量示例](.env.example)、[反向代理](https://docs.flowplan.org/en/coolify-and-proxy)、[运维手册](https://docs.flowplan.org/en/operations)。
 
-</details>
+<a id="ld-update"></a>
 
-The repository also has a ready-made [`compose.yaml`](compose.yaml) with an example configuration:
+## 更新与回退
+
+管理员可在「设置 → 实例 → 名称与版本」单击「立即检查」。服务器默认每天最多自动读取一次 `main_ld` 的[发行清单](ld-release.json)，可用 `FLOWPLAN_UPDATE_CHECK=off` 关闭检查。**发现更新后，部署时间由你决定。**
+
+例如，发行标签 `ld-0.14.3.1` 对应应用版本 `0.14.3+ld.1`，表示基于上游 0.14.3 的第一个 LD 版。使用 Linux x64 独立包时，请从 [LD 发行页](https://github.com/LastDreamTeam/flowplan_LDVersion/releases)获取对应版本，按该版说明升级，沿用原有数据目录与配置。
+
+下列步骤适用于从本仓 `main_ld` 构建的 Compose 安装。先核对[发行说明](https://github.com/LastDreamTeam/flowplan_LDVersion/releases)，记录当前版本和提交，准备可恢复的备份。若工作区有未提交修改，先处理这些修改。
 
 ```sh
-curl -O https://raw.githubusercontent.com/yannicschuller/flowplan/main/compose.yaml
-curl -o .env https://raw.githubusercontent.com/yannicschuller/flowplan/main/.env.example
-# edit .env: at least APP_URL (optionally OIDC_* and SMTP_*)
-docker compose up -d
+git status --short --branch
+git rev-parse HEAD
+git switch main_ld
+git pull --ff-only origin main_ld
+docker compose up -d --build flowplan
+docker compose ps
+curl -fsS http://127.0.0.1:3000/api/health
 ```
 
-- **Local AI (optional):** `docker compose --profile ai up -d` starts Ollama next to Flowplan; set `OLLAMA_URL=http://ollama:11434` and choose a model under **Settings → Instance → AI** ([AI](https://docs.flowplan.org/en/ai)).
-- **TURN for calls (optional):** `docker compose --profile calls up -d` starts coturn; set `TURN_SECRET` and `TURN_URLS` so calls also connect behind strict firewalls ([Calls](https://docs.flowplan.org/en/calls)).
-- **Media server for calls (optional):** the same profile starts LiveKit and a local Whisper; with `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` set, calls take up to 100 people (`CALLS_MAX_PARTICIPANTS`), webinars and breakout rooms, and – with `--profile recording` (LiveKit Egress) – recordings with transcript and AI summary ([Media server](https://docs.flowplan.org/en/media-server)).
-- **Kubernetes:** the Helm chart, published with every release (from 0.15.0) as `oci://ghcr.io/yannicschuller/charts/flowplan`: `helm upgrade --install flowplan oci://ghcr.io/yannicschuller/charts/flowplan --version <version>`. Sources and values in [`deploy/helm/flowplan`](deploy/helm/flowplan/README.md) (one pod with a volume, as SQLite needs; several pods in [cluster mode](https://docs.flowplan.org/en/cluster#kubernetes-helm)).
-- **Single sign-on:** register a confidential web client at your OIDC provider with the redirect URI `https://<your-domain>/api/auth/callback` ([Sign-in](https://docs.flowplan.org/en/sign-in)).
+如生产环境需要固定版本，先取回标签并签出目标发行版，再构建容器。发生问题时先停止写入，核对新旧版本的数据结构是否兼容。若涉及不兼容的迁移，需在隔离环境中使用对应旧版本和升级前的备份验证恢复。保留当前数据和升级后的新增内容，切勿使用 `docker compose down -v` 清除数据卷。
 
-- **Larger teams:** instead of SQLite, Flowplan can use [PostgreSQL](https://docs.flowplan.org/en/postgresql) (with `pgvector` for semantic search) – and with PostgreSQL, Redis and S3, several instances behind a load balancer in [cluster mode](https://docs.flowplan.org/en/cluster). An existing instance [switches between SQLite and PostgreSQL](https://docs.flowplan.org/en/database-migration) in both directions; [Sizing](https://docs.flowplan.org/en/sizing) says which setup fits how many people. For **high availability**, run two servers active/passive or several instances in cluster mode behind a load balancer – [High availability](https://docs.flowplan.org/en/high-availability) explains both, with a complete Hetzner example in [`deploy/compose/hetzner`](deploy/compose/hetzner).
+## 功能演示
 
-All data lives in the volume on `/app/data`. With SQLite, run **exactly one** container per data directory.
+| [文档与计算](#文档与计算) | [数据库与项目](#数据库与项目) | [白板与日记](#白板与日记) |
+| --- | --- | --- |
+| [抽认卡](#抽认卡) | [手写笔记](#手写笔记) | [个人首页与团队协作](#个人首页与团队协作) |
+| [内置 AI](#内置-ai) | [部署架构](#部署架构) | [开发与翻译](#开发与翻译) |
+
+下面的演示素材来自上游，展示编辑器、项目看板和移动端的实际操作。深浅色截图随 GitHub 主题切换。
+
+<table>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-document-dark.png"><img src=".github/assets/readme/screenshot-document-light.png" alt="项目启动文档，左侧是页面树，正文中有参会人、决策表和路线图链接"></picture></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-database-dark.png"><img src=".github/assets/readme/screenshot-database-light.png" alt="按待办、计划、进行中和已完成分栏的项目路线图"></picture></td>
+  </tr>
+  <tr>
+    <td><b>文档</b> · 记录讨论、标记参与者、链接项目决策。</td>
+    <td><b>数据库</b> · 同一批记录可在表格、看板、日历和时间线之间切换。</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-whiteboard-dark.png"><img src=".github/assets/readme/screenshot-whiteboard-light.png" alt="团队在白板上用便签、图形和连线整理想法"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-phone-dark.png"><img src=".github/assets/readme/screenshot-phone-light.png" alt="手机上的路线图看板与团队知识库"></picture></td>
+  </tr>
+  <tr>
+    <td><b>白板</b> · 实时协作整理思路，直接关联项目卡片。</td>
+    <td><b>移动端</b> · 在手机和电脑上访问同一工作区。</td>
+  </tr>
+</table>
+
+### 文档与计算
+
+在[块编辑器](https://docs.flowplan.org/en/documents)中输入 `/` 打开菜单，也可以用 Markdown 快捷输入标题、清单、表格或代码。支持 Mermaid 图、KaTeX 公式、脚注和引文，长文档可显示目录。修改历史可按版本对比，也能单独恢复一个段落。
+
+![直接在笔记中计算、因式分解，旋转查看三维向量图](.github/assets/readme/calculate.webp)
+
+输入算式和 `=` 后按 <kbd>Tab</kbd> 接受结果。还可以化简、展开、因式分解、解方程，或绘制二维与三维函数及向量图。
 
 <details>
-<summary><b>Images and automatic deployment</b></summary>
+<summary>更多编辑功能</summary>
 
-The image is published to the GitHub Container Registry for `linux/amd64` and `linux/arm64`:
-
-```
-ghcr.io/yannicschuller/flowplan:latest     # the latest release
-ghcr.io/yannicschuller/flowplan:1.2.3      # a fixed release (also :1.2 and :1)
-ghcr.io/yannicschuller/flowplan:beta       # the latest manual build, not for production
-```
-
-Images are built only for a release or by hand: **Actions → Docker image → Run workflow** builds `:beta` from the chosen branch (with a version, it rebuilds that release instead). Two Coolify resources can follow the images automatically, with the secrets of the environment `production` and `COOLIFY_TOKEN` (an API token with deploy permission): a beta instance on the `:beta` image (`COOLIFY_BETA_WEBHOOK`, its deploy webhook) is rolled out with every beta build, a production instance on `:latest` (`COOLIFY_WEBHOOK`) with every release. A release that is newer than the current `:beta` (its commit not yet contained in it) is tagged `:beta` as well, so the beta instance runs it from its next rollout on; an older release leaves `:beta` alone. See [Coolify and reverse proxies](https://docs.flowplan.org/en/coolify-and-proxy).
+- 任务可设置负责人和截止日期。提示框、折叠块、同步块、链接卡片和最多三栏的布局可用于整理内容。
+- 支持 DOI、BibTeX、Zotero 和 Pandoc 风格的 Markdown 引文，也能以 Markdown 编辑整页。
+- 按颜色查看作者，支持阿拉伯语、希伯来语等从右向左书写的文字。
+- 语音笔记转写、照片标注、专注模式与字数目标、打印及 PDF 排版。
+- 从 ChatGPT 粘贴内容时可保留公式、列表和表格。
 
 </details>
 
-More in the documentation: [Installation](https://docs.flowplan.org/en/installation) · [Configuration](https://docs.flowplan.org/en/configuration) · [Storage, S3 and backups](https://docs.flowplan.org/en/storage-and-backups) · [Operations](https://docs.flowplan.org/en/operations)
+### 数据库与项目
 
-## Deploy
+[数据库](https://docs.flowplan.org/en/databases)支持 23 种字段类型，包括关联、汇总、公式和 AI 字段。用分组、泳道、筛选器和排序来切换观察角度。记录可以有独立的页面布局、提醒、模板和访问权限。
 
-One click to a running instance with your own address – or one command on any server:
+![将看板中的一张卡片从想法列拖到进行中](.github/assets/readme/board-drag.webp)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/yannicschuller/flowplan)
-[![Deploy to DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/yannicschuller/flowplan/tree/main)
+| 时间线 | 日历 |
+| --- | --- |
+| ![带依赖关系的甘特图](.github/assets/readme/timeline.webp) | ![项目日历](.github/assets/readme/calendar.webp) |
+| 查看关键路径。移动任务条时，依赖它的后续任务可以一同移动。 | 支持 Apple、Google、Outlook 日历订阅与 CalDAV 双向同步。 |
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/yannicschuller/flowplan/main/deploy/install.sh | sudo bash -s -- flowplan.example.com
-```
+- [项目和工单](https://docs.flowplan.org/en/projects-and-tickets)支持 `WEB-123` 形式的工单编号、子任务、Epic、Sprint、燃尽图、WIP 限制、工时记录及 GitHub、GitLab、Gitea 集成。
+- [表单与问卷](https://docs.flowplan.org/en/forms)支持条件分支和 19 种题型。每份答卷都会生成一条记录。
+- [工作流](https://docs.flowplan.org/en/workflows)可以由记录变更、页面、表单、定时计划、提及、Webhook 或邮件触发。支持条件、循环、等待和审批，可调用 HTTP 接口或 AI，按启用人的权限执行。
+- [搜索与合集](https://docs.flowplan.org/en/search-and-notifications)支持全文搜索和 OCR，可把常用搜索条件保存为合集。
 
-- **Render** ([`render.yaml`](render.yaml)): the image with a persistent disk on `/app/data` – disks need a paid instance (Starter or larger); the address is the `onrender.com` one until you set `APP_URL` to your domain.
-- **DigitalOcean App Platform** ([`.do/deploy.template.yaml`](.do/deploy.template.yaml)): no volumes there, so the data goes to a PostgreSQL database and uploads need a Spaces bucket (`S3_*`) – without it, files are lost on every deploy; the dev database has no backups.
-- **Any server** with Ubuntu 24.04 or Debian 12 (Hetzner, Netcup, IONOS …): paste [`deploy/cloud-init.yaml`](deploy/cloud-init.yaml) as "user data" when creating the server (set `FLOWPLAN_DOMAIN=` in it), or run the command above on an existing one – Docker, Caddy with HTTPS, generated secrets, firewall; the data stays in a Docker volume on the server.
+### 抽认卡
 
-Step by step: [Deploy in one click](https://docs.flowplan.org/en/one-click-deploy).
+将任意数据库设为牌组，通过 [FSRS](https://github.com/open-spaced-repetition) 安排复习。每位成员有自己的学习进度。支持正反面卡、填空、输入答案、选择题和图片遮挡。
 
-## Features
+![专注模式显示当前填空卡、待复习数量和显示答案按钮](.github/assets/readme/study-focus.webp)
 
-<table>
-  <tr>
-    <td width="33%" valign="top">📝 <b><a href="https://docs.flowplan.org/en/documents">Documents</a></b><br>A block editor with the <code>/</code> menu, Markdown shortcuts, formulas, Mermaid, footnotes and version history.</td>
-    <td width="33%" valign="top">🗂️ <b><a href="https://docs.flowplan.org/en/databases">Databases and views</a></b><br>23 property types with relations and formulas – as table, board, calendar, timeline, gallery, chart and more.</td>
-    <td width="33%" valign="top">🧩 <b><a href="https://docs.flowplan.org/en/whiteboards">Whiteboards</a></b><br>Sticky notes, connectors, mind maps and shape libraries – and server <a href="https://docs.flowplan.org/en/whiteboard-racks">racks with cabling</a>.</td>
-  </tr>
-  <tr>
-    <td valign="top">📔 <b><a href="https://docs.flowplan.org/en/journal">Journal</a></b><br>One page per day with templates, trackers, monthly reviews and an optional PIN lock.</td>
-    <td valign="top">🎯 <b><a href="https://docs.flowplan.org/en/projects-and-tickets">Projects and sprints</a></b><br>Tickets like <code>WEB-123</code>, epics, sprints with burndown, automations and a Git connection.</td>
-    <td valign="top">📋 <b><a href="https://docs.flowplan.org/en/forms">Forms and surveys</a></b><br>Forms on any database and surveys with 19 question types – every answer is a record.</td>
-  </tr>
-  <tr>
-    <td valign="top">🔎 <b><a href="https://docs.flowplan.org/en/search-and-notifications">Collections and search</a></b><br>Full-text search with OCR for PDFs and Office files; keep searches and filters as collections.</td>
-    <td valign="top">✨ <b><a href="https://docs.flowplan.org/en/ai">AI, optional</a></b><br>Off until an admin turns it on – locally with Ollama or with your own OpenAI, Anthropic or Gemini key.</td>
-    <td valign="top">🔄 <b><a href="https://docs.flowplan.org/en/migrate">Import and export</a></b><br>In from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote and more; out as Markdown, CSV, PDF or Word.</td>
-  </tr>
-  <tr>
-    <td valign="top">📱 <b><a href="https://docs.flowplan.org/en/offline-and-apps">Apps</a></b><br>An installable web app that works offline, desktop apps, and apps for iPhone, iPad and Android.</td>
-    <td valign="top">🔐 <b><a href="https://docs.flowplan.org/en/sign-in">Security</a></b><br>SSO with OIDC, LDAP and SCIM, two-factor sign-in, passkeys and <a href="https://docs.flowplan.org/en/encrypted-spaces">end-to-end encrypted spaces</a>.</td>
-    <td valign="top">💾 <b><a href="https://docs.flowplan.org/en/storage-and-backups">Self-hosting and backups</a></b><br>One container with SQLite or PostgreSQL and a cluster, continuous backup to S3 with Litestream, scheduled encrypted backups, a Helm chart.</td>
-  </tr>
-  <tr>
-    <td colspan="3" valign="top">🔀 <b><a href="https://docs.flowplan.org/en/workflows">Workflows</a></b><br>Flows of nodes on a canvas, without code: a trigger – a record, page, form, schedule, mention, webhook or e-mail – then conditions, loops, waits and approvals, and actions on records and pages, notifications, AI and HTTP. Test runs, run history, versions, templates and an AI builder; a workflow never does more than the person who activated it.</td>
-  </tr>
-  <tr>
-    <td colspan="3" valign="top">🧠 <b><a href="https://docs.flowplan.org/en/flashcards">Flashcards</a></b><br>Any database becomes a deck, scheduled with FSRS: front and back, cloze, typed answers, multiple choice and image occlusion, a focus mode with keys and swipes, statistics, import from Anki, Quizlet and CSV, optional AI-made cards with a review step, a widget, push reminders, studying offline and a public link to practise without an account.</td>
-  </tr>
-</table>
+| 学习概览 | 图片遮挡 |
+| --- | --- |
+| ![各牌组待复习数量和连续学习天数](.github/assets/readme/study-overview.webp) | ![逐一揭开行星名称并自行评分](.github/assets/readme/study-occlusion.webp) |
+| 查看复习计划、热力图、连续天数和记忆保持率。 | 在图片上编辑多个遮罩，逐一回忆后查看答案。 |
 
-## Screenshots
+可以导入 Anki、Quizlet 和 CSV，导出 Anki 或 CSV。支持离线学习、推送提醒、免登录练习链接和桌面小组件。积累 1,000 次复习后，可在浏览器内拟合个人 FSRS 参数。开启 AI 后，系统可根据选区、整页或 PDF 生成卡片，确认后才加入牌组。[抽认卡使用说明](https://docs.flowplan.org/en/flashcards)
 
-<table>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-document-dark.png">
-        <img src=".github/assets/readme/screenshot-document-light.png" alt="A project kickoff page with a callout, mentions of four attendees and headings, the page tree on the left">
-      </picture>
-    </td>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-database-dark.png">
-        <img src=".github/assets/readme/screenshot-database-light.png" alt="A roadmap database as a board with the columns Backlog, Planned, In progress and Done">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Documents</b> – a project kickoff with a callout, mentions, a decision table and links to the roadmap.</td>
-    <td><b>Databases</b> – the same roadmap as table, board, calendar and timeline.</td>
-  </tr>
-  <tr>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-whiteboard-dark.png">
-        <img src=".github/assets/readme/screenshot-whiteboard-light.png" alt="A brainstorming whiteboard: two frames with sticky notes and shapes joined by connectors">
-      </picture>
-    </td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/screenshot-phone-dark.png">
-        <img src=".github/assets/readme/screenshot-phone-light.png" alt="Flowplan on two phones: the roadmap board and the team wiki">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Whiteboards</b> – sticky notes, frames and connectors, edited together live.</td>
-    <td><b>On the phone</b> – the same workspace in the browser or the apps.</td>
-  </tr>
-</table>
+### 内置 AI
 
-<sub>GitHub shows the screenshots in light or dark, matching your theme.</sub>
+**默认关闭。** 管理员可以在「设置 → 实例 → AI」选择服务、人员和功能。可在本地运行 [Ollama](https://ollama.com)，也可以使用 OpenAI、Anthropic、Gemini 或兼容 OpenAI API 的服务。使用外部服务时，发送给模型的文字会交由对应服务商处理。
 
-## How Flowplan compares
+![选中文字后请求 AI 缩写，预览并替换原段落](.github/assets/readme/ai-write.webp)
 
-A fair comparison is hard – every tool here is good at something. This is our best reading of each product's own documentation.
+| 工作区问答 | 管理选项 |
+| --- | --- |
+| ![回答附有编号来源链接](.github/assets/readme/ai-ask.webp) | ![指定模型服务、可用人员和功能](.github/assets/readme/ai-settings.webp) |
+| 问答可结合全文与语义检索，回答附有来源链接。 | 可分别启用写作、摘要、问答和数据库辅助等能力。 |
 
-| | Flowplan | Notion | Confluence | AFFiNE | AppFlowy | Outline |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Self-hostable** | ✅ | ❌ | ⚠️ Data Center only, being retired¹ | ✅ | ✅ | ✅ |
-| **Open source** | ✅ | ❌ | ❌ | ✅ | ✅ | ⚠️ source-available |
-| **Licence** | AGPL-3.0 | proprietary | proprietary | MIT (Community Edition)² | AGPL-3.0 | BSL 1.1 |
-| **Works offline** | ✅³ | ⚠️ pages saved for offline | ❌ | ✅ local-first | ✅ local-first | ❌ |
-| **Databases** | ✅ 11 views | ✅ | ⚠️ newer, Cloud only | ⚠️ database blocks | ✅ | ❌ |
-| **Whiteboards** | ✅ | ❌ embeds only | ✅ Cloud | ✅ edgeless mode | ⚠️ not built in, as far as we know | ❌ |
-| **Journal** | ✅ | ⚠️ templates | ⚠️ templates | ✅ | ⚠️ templates | ⚠️ templates |
-| **End-to-end encryption** | ⚠️ encrypted spaces, documents only⁴ | ❌ | ❌ | ⚠️ local data only, as far as we know | ⚠️ status unclear | ❌ |
-| **Import from others** | ✅ Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Google Docs, Microsoft Word, GoodNotes (PDF), Jira, Trello | ✅ | ⚠️ a few formats | ✅ Notion, Markdown, HTML | ✅ Notion, Markdown, CSV | ✅ Notion, Confluence, Markdown |
-| **Apps (iOS / Android / desktop)** | ⚠️ desktop and iOS; Android as APK | ✅ | ⚠️ mobile only | ⚠️ desktop; mobile apps newer | ✅ | ⚠️ desktop; mobile via the web |
-| **Real-time collaboration** | ✅ | ✅ | ✅ | ✅ | ✅ with AppFlowy Cloud | ✅ |
+- 用 `/ai` 或 <kbd>⌘</kbd> + <kbd>J</kbd> 改写、翻译、扩写和精简文字，提取要点及待办。
+- 由描述创建数据库或填写 AI 字段。可排除工作区、空间或页面，PIN 锁定的日记和私有记录不纳入内置 AI 读取。
+- 内置 AI 和外部助手的 MCP 授权分别配置。创建外部助手令牌前，请单独核对其所属账户的访问范围。
 
-<sub>✅ yes · ⚠️ partly · ❌ no. As of November 2026, corrections welcome – please [open an issue](https://github.com/yannicschuller/flowplan/issues/new/choose).<br>
-¹ Atlassian sells no new Server licences and has announced the end of Data Center. ² Enterprise features under a separate licence. ³ Documents and records; encrypted pages and changes to a database's properties and views need a connection ([details](https://docs.flowplan.org/en/offline-and-apps#work-without-a-connection)). ⁴ Content and files are encrypted in the browser; page structure and member lists are not ([details](https://docs.flowplan.org/en/encrypted-spaces)).</sub>
+参阅[内置 AI 文档](https://docs.flowplan.org/en/ai)和[数据流向](https://docs.flowplan.org/en/ai-writing#where-your-data-goes)。
 
-## Private by design
+### 白板与日记
 
-- **No tracking** – no analytics or advertising cookies, no profiles. The statistics in the administration are counts only (no IP addresses, paths or names) and stay on your instance ([Operations](https://docs.flowplan.org/en/monitoring#statistics)).
-- **Hosted in Germany** – the hosted version at [app.flowplan.org](https://app.flowplan.org) runs on servers in Germany. Or run it on your own server: it sends no usage data anywhere, and its check for new releases on GitHub can be turned off in the administration or with `FLOWPLAN_UPDATE_CHECK=off`.
-- **Everything exportable** – Markdown with YAML frontmatter, ZIP with all files, CSV, HTML/JSON, Word, PDF and EPUB; scheduled exports to S3 or Git ([Import, export and versions](https://docs.flowplan.org/en/import-export-versions)).
-- **Open source under the AGPL-3.0** – all of it: no closed enterprise edition, no features behind a licence key.
+| [白板](https://docs.flowplan.org/en/whiteboards) | [日记](https://docs.flowplan.org/en/journal) |
+| --- | --- |
+| ![白板上的流程图、思维导图和项目卡片](.github/assets/readme/whiteboard.webp) | ![带有习惯追踪和心情统计的今日日记](.github/assets/readme/journal.webp) |
+| 便签、图形、连线、思维导图、投票、计时与演示。可导入 Excalidraw 和 draw.io，规划[服务器机柜与布线](https://docs.flowplan.org/en/whiteboard-racks)。 | 每天一页，支持模板、习惯追踪、月度回顾和往年记录。可单独设置 PIN。 |
 
-## Write and think
+### 手写笔记
 
-A block editor that stays out of the way. Type `/` for the block menu or use Markdown shortcuts; long pages keep their table of contents beside the text.
+在[笔记本](https://docs.flowplan.org/en/notebooks)、PDF 和文档内用触控笔、鼠标或手指书写。支持压感笔、高亮、局部擦除、套索和图形吸附。使用触控笔时，手指负责滚动和缩放。
 
-<p align="center"><img src=".github/assets/readme/calculate.webp" alt="Typing a calculation, accepting the result with Tab, factoring a term and drawing two vectors and their sum in a 3D graph that is turned with the mouse" width="100%"></p>
+![在横线纸上写课堂笔记、圈出公式并标注重点](.github/assets/readme/notebook.webp)
 
-**Calculate right in your notes** – type a calculation and `=`, press <kbd>Tab</kbd> for the result; expand, factor or solve a term, draw function graphs and vectors in 2D and 3D.
-
-<details>
-<summary><b>Everything in the editor</b></summary>
-
-- Headings, lists, tasks with assignee and due date, tables, code with highlighting, Mermaid diagrams, KaTeX formulas
-- Callouts like GitHub alerts, toggles, up to three columns, embeds and link cards, synced blocks
-- **Footnotes**, **citations with a bibliography** (DOI, BibTeX, Zotero), Pandoc-style in the Markdown export
-- **Edit a page as Markdown** and apply it back in one step
-- **Show authors** – who wrote what, in colour
-- Right-to-left text for Arabic, Hebrew and Persian
-- Voice notes with transcription, photo annotation, focus mode with a word goal
-- Version history with comparisons and single-paragraph restore, print and PDF layout
-- Answers pasted from ChatGPT keep their formulas, lists and tables
-
-</details>
-
-## Organise with databases
-
-Table, board, calendar, timeline, gallery, list, feed, chart, form and sprint views on the same records – with relations, rollups and formulas.
-
-<p align="center"><img src=".github/assets/readme/board-drag.webp" alt="Dragging a card on a board from the Idea column into In progress; the other cards glide into place" width="100%"></p>
-
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/readme/timeline.webp" alt="Timeline with dependency arrows: a bar is moved and the records waiting for it move along"></td>
-    <td width="50%"><img src=".github/assets/readme/calendar.webp" alt="Calendar view of the Projects database"></td>
-  </tr>
-  <tr>
-    <td><b>Timeline</b> – Gantt with dependencies, the critical path and successors that move along.</td>
-    <td><b>Calendar</b> – subscribe from Apple, Google or Outlook, or sync both ways via CalDAV.</td>
-  </tr>
-</table>
-
-<details>
-<summary><b>Everything in databases</b></summary>
-
-- 23 property types including formula, relation, rollup and **AI property**
-- Filter groups, sorting, grouping in three levels, swimlanes, calculations per column
-- Recurring dates and reminders, record templates, record pages with their own layout, permissions per record
-- **Projects and tickets** (optional, per database): ticket numbers like `WEB-123` linked in text, subtasks and epics, sprints with backlog, burndown and velocity, automations, status workflows, WIP limits, time tracking, Git connection for GitHub, GitLab and Gitea, dashboards
-- **Surveys** with 19 question types, conditions and results – every answer is a record
-- Import from CSV, Jira and Trello; Markdown with YAML frontmatter in both directions (Obsidian-friendly)
-
-</details>
-
-## Learn with flashcards
-
-Turn any database into a deck: Flowplan plans the reviews with [FSRS](https://github.com/open-spaced-repetition), the algorithm Anki uses, and every person keeps their own learning state.
-
-<p align="center"><img src=".github/assets/readme/study-focus.webp" alt="Focus mode of the deck Cell biology: a cloze card – “[…] break down waste with digestive enzymes.” – with the counts of new, learning and due cards and a Show answer button" width="100%"></p>
-
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/readme/study-overview.webp" alt="The study overview: a 22-day streak, today's 19 cards across three decks with a Study button each, and statistics of all decks"></td>
-    <td width="50%"><img src=".github/assets/readme/study-occlusion.webp" alt="Image occlusion: four planets covered by masks, the asked one uncovered as Earth after showing the answer, with the rating buttons below"></td>
-  </tr>
-  <tr>
-    <td><b>Every deck at a glance</b> – what is due today, your streak and true retention.</td>
-    <td><b>Image occlusion</b> – cover parts of a picture and learn them one by one.</td>
-  </tr>
-</table>
-
-- **Card types** – front and back (also reversed), cloze in text and documents, type the answer, multiple choice and image occlusion with a mask editor
-- **Focus mode** – keys or swipes, undo, limits per deck, a study overview across all decks, a widget for the home page and the apps
-- **Statistics** – streak, heatmap, forecast and true retention; studied cards show up in the journal
-- **Your own memory model** – from 1,000 reviews, fit FSRS to your own review log in the browser, see whether it predicts better, and take a recommended retention
-- **In and out** – import from Anki (`.apkg` with media and, if you like, the learning state), Quizlet and CSV; export as an Anki package or CSV
-- **Optional AI** – cards from a page, a selection, a PDF or pasted text, checked by you before they are added
-- **Anywhere** – push reminders, studying without a connection, and a public link to browse or practise without an account (progress stays in the browser)
-
-[Flashcards in the docs →](https://docs.flowplan.org/en/flashcards)
-
-## AI, optional
-
-AI in Flowplan is **off until an admin switches it on** – and then only for the features and people they choose. It runs **completely locally with Ollama**, so no text leaves your server, or with a key for OpenAI, Anthropic, Gemini or any OpenAI-compatible service. Admins can also let everyone bring their own key instead.
-
-<p align="center"><img src=".github/assets/readme/ai-write.webp" alt="Selecting a paragraph, choosing Shorten from the AI menu; the answer streams into a preview and replaces the text, briefly highlighted" width="100%"></p>
-
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/readme/ai-ask.webp" alt="Ask AI: a question about the workspace answered with numbered source links"></td>
-    <td width="50%"><img src=".github/assets/readme/ai-settings.webp" alt="Settings → Instance → AI: provider Ollama, who may use AI, and a switch per feature"></td>
-  </tr>
-  <tr>
-    <td><b>Ask your workspace</b> – answers with links to their sources, never more than you may read.</td>
-    <td><b>Under your control</b> – provider, people and every feature switched on separately.</td>
-  </tr>
-</table>
-
-- **Writing assistant** – improve, rephrase, shorten, expand, translate, change the tone, or write from a prompt (<kbd>⌘</kbd> <kbd>J</kbd>, `/ai`).
-- **Summaries** of pages, database views, records and voice notes – with key points and open tasks.
-- **Ask your workspace** – full-text and, optionally, semantic search with embeddings.
-- **AI in databases** – AI properties that fill themselves, fill in fields, create a database from a description.
-- **You decide what it reads** – exclude workspaces, spaces or pages for yourself; managers can close pages to AI for everyone. PIN-locked journals and private records are never read.
-- **Keys stay secret** – stored encrypted, never shown again, bound to the provider address.
-
-See [AI in the documentation](https://docs.flowplan.org/en/ai).
-
-## Whiteboards and a journal
-
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/readme/whiteboard.webp" alt="A whiteboard with sticky notes, a flowchart, a mind map and a linked project card"></td>
-    <td width="50%"><img src=".github/assets/readme/journal.webp" alt="The journal with today's entry, a writing streak, memories and mood statistics"></td>
-  </tr>
-  <tr>
-    <td><b>Whiteboards</b> – sticky notes, shapes, connectors, frames, mind maps, voting, timer, presentation mode, import from Excalidraw and draw.io.</td>
-    <td><b>Journal</b> – one page per day with templates, trackers, review, memories and an optional PIN lock.</td>
-  </tr>
-</table>
-
-## Handwriting and notebooks
-
-Write with the Apple Pencil, another tablet pen, a mouse or a finger – in notebooks, on PDFs and in the middle of a document.
-
-<p align="center"><img src=".github/assets/readme/notebook.webp" alt="Writing lecture notes with the pen on lined paper: a title in blue, two sentences, a formula boxed in with a rectangle that snaps into shape, a red note with an arrow and a highlighted word" width="100%"></p>
-
-**Notebooks** are a page kind of their own: sheets of blank, lined, grid, dotted, Cornell or music paper, A4 or Letter, light or dark, with previews to jump to and reorder them. A PDF opens as a notebook to write on page by page, and every notebook exports as a PDF with the handwriting as vectors.
+纸张可选空白、横线、方格、点阵、康奈尔或五线谱，支持 A4 和 Letter。笔记本可导出含矢量笔迹的 PDF。上游 iPhone 与 iPad 客户端还可在设备上识别手写文字。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/notebook-ipad-dark.webp">
-  <img src=".github/assets/readme/notebook-ipad-light.webp" alt="A notebook in iPad size: the page overview with two sheets on the left, a sheet of lined paper with handwritten notes, a formula, highlights and a sketch of the forces on a slope" width="100%">
+  <img src=".github/assets/readme/notebook-ipad-light.webp" alt="平板上的分页预览、手写公式和受力图" width="100%">
 </picture>
 
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/readme/pdf-annotate.webp" alt="A research paper in the PDF viewer with highlighted sentences, a circled number in a table and handwritten notes in blue"></td>
-    <td width="50%"><img src=".github/assets/readme/draw-block.webp" alt="A drawing block on grid paper in a document: three sketched app screens with arrows between them and a red note"></td>
-  </tr>
-  <tr>
-    <td><b>Write on PDFs</b> – highlighter and pen right in the viewer; every save is a version, and the PDF downloads with the annotations.</td>
-    <td><b>Drawing blocks</b> – <code>/draw</code> puts a sketch between the paragraphs of a document; strokes drawn at the same time are merged, not overwritten.</td>
-  </tr>
-</table>
+| PDF 批注 | 文档内绘图 |
+| --- | --- |
+| ![高亮论文段落并为表格添加手写标记](.github/assets/readme/pdf-annotate.webp) | ![文档中的三个界面草图和箭头](.github/assets/readme/draw-block.webp) |
+| 保存批注时生成版本，可下载带批注的 PDF。 | 输入 `/draw` 插入草图，多人同时绘制的笔迹会自动合并。 |
 
-- Pen with pressure, highlighter, erasers for whole strokes or parts, lasso to move, resize and recolour, text and a laser pointer; three favourite pens
-- Hold the pen still at the end of a stroke and it snaps into a straight line, rectangle, ellipse, triangle or diamond
-- Once you write with a pen, only the pen draws: fingers scroll and zoom, a resting hand leaves no marks
-- In the iPhone and iPad app, handwriting is recognised on the device: search finds it, and **Convert to text** turns selected strokes into typed text
+### 个人首页与团队协作
 
-See [Notebooks and handwriting](https://docs.flowplan.org/en/notebooks).
+可按工作区定制[首页](https://docs.flowplan.org/en/first-steps#customize-your-home-page)。从任务、日程、日记、习惯、速记、计时器、数据库视图等组件中选择所需内容，拖动调整顺序和尺寸。工作区所有者可以为成员设置默认布局。
 
-## A home page of your own
+![更改首页封面、拖动速记组件并将日程调整为整行](.github/assets/readme/home-customize.webp)
 
-<p align="center"><img src=".github/assets/readme/home-customize.webp" alt="Customizing the home page: a forest gradient is chosen for the header, the scratchpad is dragged in front of the tasks and the agenda is set to full width" width="100%"></p>
-
-Arrange the home page from 20 widgets – tasks to tick off, agenda, journal today, focus timer, habits, counters, a scratchpad, a database view, links and more. Drag, resize and set them up per workspace, give the page a header colour, gradient or cover, an emoji, spacing and a background; workspace owners set the default for their members. See [Customize your home page](https://docs.flowplan.org/en/first-steps#customize-your-home-page).
-
-## Together, everywhere
-
-Live editing with cursors (Yjs/CRDT), comments and inline threads, mentions, reactions, suggested changes, an inbox, e-mail digests and Web Push. Share a page with one person, with guests through links (optionally with **password and expiry date**), publish it on the web, or turn it into a form. Flowplan installs as an app and works offline; desktop apps for macOS, Windows and Linux are at [flowplan.org/download](https://flowplan.org/download) – with quick capture from any app (shorthand like `morgen 15 Uhr #kunde @anna !hoch`, links, files, screen regions and voice notes, an offline queue; [docs](https://docs.flowplan.org/en/desktop-capture)). For **iPhone and iPad the app is on the [App Store](https://apps.apple.com/app/id6825801344)**, for **Android an app to [download](https://flowplan.org/download/android.apk)** without the Play Store (it updates itself) – with widgets, notification buttons, Siri and Shortcuts, sharing from other apps, the Apple Pencil and windows on the iPad ([Apps](https://docs.flowplan.org/en/mobile-apps)). Their notifications travel through the open-source [Flowplan push relay](https://github.com/yannicschuller/flowplan-push), end-to-end encrypted: they show their text, while the relay, Apple and Google only handle ciphertext.
+使用 Yjs 同步协作光标和文档修改。通过行内讨论、提及、表情、修改建议、收件箱、邮件摘要和 Web Push 协作。页面既可以分享给指定成员，也可以发布公开链接、创建限时访客链接或转换为表单。
 
 <p align="center">
-  <img src=".github/assets/readme/mobile-board.webp" alt="The board on a phone" width="32%">
+  <img src=".github/assets/readme/mobile-board.webp" alt="手机上的项目看板" width="32%">
   &nbsp;
-  <img src=".github/assets/readme/mobile-journal.webp" alt="The journal on a phone" width="32%">
+  <img src=".github/assets/readme/mobile-journal.webp" alt="手机上的日记" width="32%">
 </p>
 
-## For admins and integrations
+浏览器可将站点安装为 PWA。上游另提供 [macOS、Windows 和 Linux 客户端](https://flowplan.org/download)、[iPhone 与 iPad 客户端](https://apps.apple.com/app/id6825801344)和 [Android APK](https://flowplan.org/download/android.apk)。这些独立客户端有各自的版本与更新渠道。连接时填写自建实例地址。[桌面快速捕获](https://docs.flowplan.org/en/desktop-capture) · [移动端使用说明](https://docs.flowplan.org/en/mobile-apps) · [推送中继源码](https://github.com/yannicschuller/flowplan-push)
 
-### Architecture
+## 接入 AI 助手
+
+Flowplan 自带 [MCP 服务](docs/content/docs/en/mcp.md)。支持在 HTTP 请求头中设置 Bearer 令牌的客户端，可以直接访问你的实例。
+
+1. 在「设置 → API 与 AI 助手 → 个人 API 令牌」单击「创建令牌」。每个助手使用独立令牌，便于查看使用情况和单独撤销。
+2. 检索资料时选择「只读」。需要创建或修改内容时才选择「读与写」。令牌继承所属账户的访问范围，如需限制到某个项目，请使用仅获该项目授权的账户。
+3. 在客户端选择 Streamable HTTP，填写 `https://flowplan.example.com/api/mcp`。请替换为你的域名，通过客户端的凭据存储设置 `Authorization: Bearer <令牌>`。
+4. 先用 `list_workspaces` 核对可见范围，再用 `search` 查找一篇测试文档并用 `read_page` 读取。接入写入功能前，先在测试空间验证。
+
+当前 MCP 入口仅接受个人 API 令牌。只支持 OAuth 的客户端暂时无法直连。**不要把令牌拼进 URL、写进仓库或粘贴到聊天中。**
+
+还可使用 [REST API 和签名 Webhook](docs/content/docs/en/api-and-webhooks.md)、[TypeScript 和 Python SDK](sdk/)、[n8n 节点](integrations/n8n/README.md)及[网页剪藏扩展](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc)。登录自己的实例后，在 `/api/docs` 浏览接口，或从 `/api/openapi.json` 获取 OpenAPI 定义。
+
+## 部署架构
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/architecture-en-dark.png">
-  <img src=".github/assets/readme/architecture-en-light.png" alt="Architecture: clients reach the Flowplan container through a reverse proxy; SQLite and uploads, optionally backed up to S3; optional OIDC/LDAP, SMTP, AI provider and push relay" width="100%">
+  <img src=".github/assets/readme/architecture-en-light.png" alt="浏览器和客户端经反向代理连接 Flowplan。默认使用 SQLite 和本地上传目录，可选 S3、统一登录、邮件、AI 和推送服务" width="100%">
 </picture>
 
-Dashed lines are optional. Everything Flowplan stores lives in one data directory (`/app/data`): the SQLite database, uploads and keys. With [PostgreSQL](https://docs.flowplan.org/en/postgresql) the database moves there; in [cluster mode](https://docs.flowplan.org/en/cluster) several instances share PostgreSQL, Redis and S3. The [push relay](https://github.com/yannicschuller/flowplan-push) only carries notifications to the mobile apps; it sees ciphertext.
+图中虚线代表可选服务。先按并发人数、附件体积和使用方式[估算资源](https://docs.flowplan.org/en/sizing)。扫描件 OCR、大批量导入、本地模型和多人视频会议会增加资源需求。
 
-### System requirements
-
-| | |
+| 使用场景 | 部署建议 |
 | --- | --- |
-| **Memory and CPU** | The Helm chart's defaults are a good guide for a small team: 256 MB of RAM requested, up to 1 GB, a fraction of one CPU. Text recognition for scanned PDFs and large imports briefly need more CPU. |
-| **Platforms** | Docker images for `linux/amd64` and `linux/arm64`; Kubernetes with the [Helm chart](deploy/helm/flowplan/README.md) |
-| **Storage** | A persistent volume (block or local storage, not NFS – SQLite), optionally S3-compatible storage |
-| **Database** | SQLite in the container; optionally PostgreSQL 16 or newer ([PostgreSQL](https://docs.flowplan.org/en/postgresql)) |
-| **People** | One container with SQLite carries about 20 people working at the same time, about 30 with PostgreSQL; beyond that, add instances in cluster mode ([Sizing](https://docs.flowplan.org/en/sizing)) |
-| **Network** | A domain with HTTPS through a reverse proxy; `http://` works for a test in your own network ([without HTTPS](https://docs.flowplan.org/en/installation#without-https)) |
-| **Browsers** | Current Chrome, Edge and Firefox (111 or newer) and Safari 16.4 or newer |
-| **Without Docker** | Node.js 24 or newer (the image uses Node 26) |
+| 个人和小团队 | 单容器、SQLite 和本地持久卷。避免把 SQLite 放在 NFS 上。 |
+| 大型工作区 | 可选 [PostgreSQL 16 或更高版本](https://docs.flowplan.org/en/postgresql)，用 pgvector 做语义检索。可在两种数据库之间[迁移](https://docs.flowplan.org/en/database-migration)。 |
+| 多实例 | 采用[集群模式](https://docs.flowplan.org/en/cluster)，共享 PostgreSQL、Redis 和 S3。参考[高可用部署](https://docs.flowplan.org/en/high-availability)和 [Helm 配置](deploy/helm/flowplan/README.md)，部署前将镜像改为自行构建的 LD 版。 |
+| 本地 AI | Compose 的 `ai` 配置可启动 Ollama。将 `OLLAMA_URL` 设为 `http://ollama:11434` 后，在实例设置中选择模型。 |
+| 语音和视频 | 小型[通话](https://docs.flowplan.org/en/calls)可使用点对点连接。Compose 的 `calls` 配置提供 coturn、LiveKit 和 Whisper。大型会议与录制需单独配置[媒体服务器](https://docs.flowplan.org/en/media-server)。 |
 
-With SQLite, run **exactly one** container per data directory – SQLite is not shared between replicas. Several instances need [cluster mode](https://docs.flowplan.org/en/cluster) with PostgreSQL, Redis and S3.
+### 账户、隐私和离线访问
 
-#### Media server for calls
+- 支持邮箱和密码、Passkey 及双重验证。[统一登录](https://docs.flowplan.org/en/sign-in)可用 OpenID Connect、LDAP 或 Active Directory，支持 SCIM 用户预配。OIDC 回调地址为 `https://flowplan.example.com/api/auth/callback`。
+- [端到端加密空间](https://docs.flowplan.org/en/encrypted-spaces)在浏览器加密正文和文件。页面结构与成员列表仍对服务器可见。
+- [离线模式](https://docs.flowplan.org/en/offline-and-apps#work-without-a-connection)可在设备上保存可读页面和记录。恢复连接后同步修改。加密页面和数据库字段、视图的修改需要联网。
 
-Calls work peer to peer without anything else (up to 12 people, video up to 6). The optional media server [LiveKit](https://docs.flowplan.org/en/media-server) carries larger meetings and webinars; it needs its own CPU and above all bandwidth (rough values for one call at a time, video on; audio-only calls need a fraction):
+### 迁移、备份与恢复
 
-| Meeting | CPU | RAM | Bandwidth | | Webinar (few presenters) | CPU | Bandwidth |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 10 people | 2 cores | 2 GB | ~20 Mbit/s | | 100 viewers | 2–4 cores | 150–250 Mbit/s |
-| 25 people | 2–4 cores | 4 GB | 50–75 Mbit/s | | 500 viewers | 8 cores | 0.8–1.2 Gbit/s |
-| 50 people | 4 cores | 8 GB | 100–150 Mbit/s | | 1,000 viewers | 16 cores | 1.5–2.5 Gbit/s |
-| 100 people | 8 cores | 16 GB | 250–300 Mbit/s | | 3,000+ viewers | several LiveKit nodes | |
-| 150+ people | 16 cores | 16+ GB | 400+ Mbit/s | | | | |
+- **导入和导出**　可从 Confluence、Obsidian、AppFlowy、Evernote、Word、Markdown 和 CSV 等[导入资料](https://docs.flowplan.org/en/migrate)，先预览再创建页面。支持导出为含附件的 ZIP、Markdown、CSV、HTML、JSON、Word、PDF 和 EPUB 等格式。
+- **备份和恢复**　SQLite 可通过 Litestream 持续复制到 S3，PostgreSQL 的定时备份使用 `pg_dump`。按[存储与备份文档](https://docs.flowplan.org/en/storage-and-backups)核对数据库、附件及密钥的保存位置。单独保管恢复所需密钥，在隔离环境中验证恢复。
+- **更换服务器**　在目标服务器部署相同版本，再从「设置 → 实例 → 存储与备份 → 迁移实例」开始。按[迁移指南](https://docs.flowplan.org/en/move-instance)使用一次性令牌传输数据，最终同步前确认写入切换时间。
 
-A recording (LiveKit Egress) needs 2–4 more cores while it runs; the local Whisper (model "small") transcribes an hour of audio in about 15–30 minutes on 4 cores.
+## 开发与翻译
 
-### Security
-
-Please report vulnerabilities privately – see [SECURITY.md](SECURITY.md) for how, what is in scope and which versions get fixes.
-
-### Features for admins
-
-<details open>
-<summary><b>Sign-in and security</b></summary>
-
-- E-mail and password, passkeys (WebAuthn), **two-factor sign-in with an authenticator app** (enforceable for everyone or admins only)
-- Single sign-on with OpenID Connect; **SSO groups control roles and groups** in workspaces
-- Permissions per space, page and record; guests; audit log; session management
-- Encryption of files, backups and exports with your own key; secrets such as AI keys stored encrypted
-
-</details>
-
-<details>
-<summary><b>Operations</b></summary>
-
-- Limits per workspace and per person (storage, own workspaces, upload size)
-- Continuous backup to S3 with Litestream, scheduled backups and Markdown exports to S3 or Git
-- Optionally [PostgreSQL](https://docs.flowplan.org/en/postgresql) instead of SQLite, [switching](https://docs.flowplan.org/en/database-migration) in both directions, and [cluster mode](https://docs.flowplan.org/en/cluster) with several instances, Redis and S3 – updates without downtime
-- Full-text search including OCR for scanned PDFs and Office files
-- Prometheus metrics and a health endpoint; **Settings → About Flowplan** shows the running version, commit and build date, and tells admins about a newer release
-- Move a whole instance to another server from **Settings → Instance → Storage & backup**: the new server pulls the database, files and keys directly from the old one, with a short read-only final sync
-- `FLOWPLAN_SOURCE_URL` points the source links to your modified code (AGPL §13); `FLOWPLAN_HIDE_SPONSOR=true` hides the sponsor card on the About page; **Copy for bug report** there puts version, build and device (for admins also Node.js, database, storage and the install method, `FLOWPLAN_INSTALL_METHOD`) into one line
-- Docker image for `amd64` and `arm64`, a **Helm chart** for Kubernetes
-
-</details>
-
-<details>
-<summary><b>Integrations</b></summary>
-
-- REST API with read or write tokens, signed webhooks
-- **OpenAPI** description of every instance (`/api/openapi.json`, readable at `/api/docs`; for signed-in people and API tokens, public with `FLOWPLAN_PUBLIC_API_DOCS=true`) with generated [TypeScript and Python clients](sdk/)
-- **n8n community node** (`n8n-nodes-flowplan`)
-- [MCP server](https://docs.flowplan.org/en/mcp) for Claude, ChatGPT and other assistants – with the person's own permissions only
-- Calendar subscriptions and two-way CalDAV, Git connection, web clipper ([Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc))
-- Import from Notion, AppFlowy, Obsidian, Markdown, HTML, CSV, Jira and Trello ([moving guide](https://docs.flowplan.org/en/migrate))
-
-</details>
-
-## FAQ
-
-<details>
-<summary><b>Does it work offline?</b></summary>
-
-Yes. Documents are always saved in the browser first and synced when the server is reachable. With **Settings → Offline & devices** the device keeps the whole app, all readable pages and records, so you can read and edit without a connection; changes to records are merged field by field afterwards. Encrypted pages and changes to a database's properties and views need a connection. See [Work without a connection](https://docs.flowplan.org/en/offline-and-apps#work-without-a-connection).
-
-</details>
-
-<details>
-<summary><b>How do I move from Notion, Confluence, AFFiNE or Obsidian?</b></summary>
-
-Under **Settings → Import & export → Import**: Notion and Confluence exports, the AFFiNE workspace file, Obsidian vaults (as pages or as a database), plus AppFlowy, Evernote, Google Docs, Microsoft Word (.docx), GoodNotes notebooks (as PDF), Markdown, HTML and CSV. A preview shows what will be imported before anything is created. See [Moving to Flowplan](https://docs.flowplan.org/en/migrate).
-
-</details>
-
-<details>
-<summary><b>Are there apps?</b></summary>
-
-Flowplan installs from the browser as an app on any device. Desktop apps for macOS, Windows and Linux and the Android app are at [flowplan.org/download](https://flowplan.org/download); the iPhone and iPad app is on the [App Store](https://apps.apple.com/app/id6825801344). They connect to any instance, self-hosted ones included. See [Apps](https://docs.flowplan.org/en/mobile-apps).
-
-</details>
-
-<details>
-<summary><b>How do I back up?</b></summary>
-
-Back up the `/app/data` volume, or let Flowplan do it: scheduled backups and Markdown exports to S3 or Git, and with S3 configured, continuous replication of the database with Litestream – all optionally encrypted with your own key. With PostgreSQL, scheduled backups are `pg_dump` archives. See [Storage, S3 and backups](https://docs.flowplan.org/en/storage-and-backups).
-
-</details>
-
-<details>
-<summary><b>How do I move to another server?</b></summary>
-
-Start a fresh installation on the new server and use **Settings → Instance → Storage & backup → Move instance**: the old instance hands out a one-time move token, the new one pulls the database, uploads and key files server to server, and the downtime is only the final sync, usually minutes. Without that, copy the data volume to the new host and start the same image there, or – with S3 – start with the same `S3_*` variables and an empty volume; Litestream restores the database. See [Moving an instance](https://docs.flowplan.org/en/move-instance) and [Restore](https://docs.flowplan.org/en/storage-and-backups#restore).
-
-</details>
-
-<details>
-<summary><b>Is there AI, and where does my data go?</b></summary>
-
-Only if an admin switches it on, and then per feature and per person. With [Ollama](https://ollama.com) on your own server nothing leaves it; with OpenAI, Anthropic, Gemini or another OpenAI-compatible service, the selected text and – where you ask for it – the page go to that provider. Every AI panel names the provider, and the AI never reads more than you may see. See [AI](https://docs.flowplan.org/en/ai-writing#where-your-data-goes).
-
-</details>
-
-<details>
-<summary><b>Can I use single sign-on?</b></summary>
-
-Yes: OpenID Connect (Keycloak, Authentik, Zitadel, Entra ID …) with groups mapped to roles and workspaces, sign-in against LDAP or Active Directory, and SCIM provisioning. Passkeys and two-factor sign-in work with or without SSO. See [Sign-in](https://docs.flowplan.org/en/sign-in).
-
-</details>
-
-## Development
-
-Node.js 24 or newer (the Docker image and CI use Node 26).
+使用 Node.js 24 或更高版本。Docker 构建使用 Node.js 26。在独立的开发目录中运行以下命令。
 
 ```sh
 npm ci
 cp .env.example .env.local
-npm run dev        # http://127.0.0.1:3000
+npm run dev
 ```
 
-Development mode also offers **Open local workspace**, a shared local example account. Production mode has no such access.
+打开 [http://127.0.0.1:3000](http://127.0.0.1:3000)。仅开发模式提供「打开本地工作区」示例账户。运行测试时请使用独立的数据目录和数据库。
 
-| Command | What it does |
+| 命令 | 用途 |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build and server |
-| `npm run typecheck` | TypeScript |
-| `npm test` | Core tests (Node test runner, temporary data directories that are removed afterwards) |
-| `npm run test:e2e` | Browser tests (Playwright, desktop and mobile); start a server with its own `FLOWPLAN_DATA_DIR` and set `TEST_BASE_URL` |
-| `npm run build:e2e` | Production build for the browser tests in `.next-e2e` (its server takes the demo sign-in; never in an image). Then `TEST_SERVERS=3 FLOWPLAN_DATA_DIR=/tmp/flowplan-inline-e2e.local npm run test:e2e` starts 3 servers of it, one per worker |
-| `npm run check:standalone` | Runs the standalone build like the container and checks health, persistence and restore |
-| `npm run quality` | Accessibility and performance budgets on the production build: sign-in and a seeded workspace at 1280 and 390 px – no serious axe findings, nothing focusable inside `aria-hidden`, no horizontal scrolling, JavaScript (gzip) and LCP within budget |
-| `npm run test:visual` | Screenshots of key screens against the baselines in `tests/visual/__screenshots__` (`npm run test:visual:update` writes new ones); not part of `npm test` |
-| `npm run gallery` | The UI gallery: every page, dialog, menu and popover as screenshots on one page (desktop and phone, light and dark). Rebuilt every night from main at [gallery.flowplan.org](https://gallery.flowplan.org), with what changed since the night before; see [CONTRIBUTING.md](CONTRIBUTING.md#ui-gallery) |
+| `npm run typecheck` | 检查 TypeScript 类型 |
+| `npm test` | 运行单元测试 |
+| `npm run test:e2e` | 运行 Playwright 浏览器测试 |
+| `npm run build` | 构建生产版本 |
+| `npm run check:standalone` | 检查独立构建的健康状态、持久化与恢复 |
+| `npm run i18n -- --check` | 检查语言目录覆盖率 |
+| `npm run i18n:readme -- --zh-only` | 仅刷新下方中文表格 |
 
-Stack: Next.js 16 (App Router), React 19, TypeScript, SQLite (`node:sqlite`) or PostgreSQL (`pg`), TipTap/ProseMirror with Yjs, Zod and Playwright. The documentation's content lives in `docs/` of this repository and changes together with the code; its site is [flowplan-docs](https://github.com/yannicschuller/flowplan-docs) (docs.flowplan.org), the website in [flowplan-website](https://github.com/yannicschuller/flowplan-website) (flowplan.org), the desktop apps in [flowplan-desktop](https://github.com/yannicschuller/flowplan-desktop); this repository contains the app, the Helm chart (`deploy/helm`) and the n8n node (`integrations/n8n`).
+德语和英语内置于源码。其他语言使用 [JSON 语言目录](locales/)，缺少译文时回退至英语。[简体中文](locales/zh.json)使用 `zh`，[繁体中文](locales/zh-Hant.json)使用 `zh-Hant`。修改译文时请保留占位符和上下文标记。参阅[新增语言指南](https://docs.flowplan.org/en/languages#adding-a-language)。
 
-## Community
-
-Questions, ideas, show-and-tell or just a hello: join the **[Flowplan Discord](https://discord.gg/bCEdB6MPrR)**. Bugs and feature requests are best filed as [GitHub issues](https://github.com/yannicschuller/flowplan/issues), so nothing gets lost. Is flowplan.org down or slow? The [status page](https://status.flowplan.org) shows disruptions and maintenance.
-
-### Featured on
-
-Flowplan is listed on these sites – reviews and votes there help others find it.
-
-<p>
-  <a href="https://www.producthunt.com/products/flowplan-2/reviews/new?utm_source=badge-product_review&amp;utm_medium=badge&amp;utm_source=badge-flowplan-2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1357090&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1357090&amp;theme=light" alt="Flowplan on Product Hunt" height="48"></picture></a>
-  <a href="https://alternativeto.net/software/flowplan/about/?utm_source=badge&amp;utm_medium=referral"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alternativeto.net/static/badges/badge-compact-dark.svg"><img src="https://alternativeto.net/static/badges/badge-compact-light.svg" alt="Flowplan on AlternativeTo" height="48"></picture></a>
-  <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" height="48"></a>
-</p>
-
-### Help translate
-
-Flowplan speaks German and English natively; every other language is a JSON catalogue in [`locales/`](locales) that maps the English text to its translation – a missing entry simply shows English, so a language can grow step by step. Pick up an existing catalogue or start a new one: [Adding a language](https://docs.flowplan.org/en/languages#adding-a-language) explains it in a few steps, and any translation tool that understands JSON works.
+<details>
+<summary>查看各语言的翻译覆盖率</summary>
 
 <!-- i18n:start -->
-| Language | Code | Translated | Coverage |
+| 语言 | 代码 | 已填写 / 总条目 | 本仓覆盖率 |
 | --- | --- | ---: | --- |
-| 🇩🇪 Deutsch (in the code) | `de` | 19,709 / 19,709 | ![100 %](https://img.shields.io/badge/100%25-2ea44f?style=flat-square) |
-| 🇬🇧 English (in the code) | `en` | 19,709 / 19,709 | ![100 %](https://img.shields.io/badge/100%25-2ea44f?style=flat-square) |
-| 🇺🇸 English (US) (in the code) | `en-US` | 19,709 / 19,709 | ![100 %](https://img.shields.io/badge/100%25-2ea44f?style=flat-square) |
-| 🇪🇸 Español | `es` | 19,708 / 19,709 | [![Español](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=es)](https://translate.flowplan.org/c/flowplan-web/es) |
-| 🇫🇷 Français | `fr` | 19,660 / 19,709 | [![Français](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=fr)](https://translate.flowplan.org/c/flowplan-web/fr) |
-| 🇵🇱 Polski | `pl` | 19,660 / 19,709 | [![Polski](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=pl)](https://translate.flowplan.org/c/flowplan-web/pl) |
-| 🇵🇹 Português | `pt` | 19,660 / 19,709 | [![Português](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=pt)](https://translate.flowplan.org/c/flowplan-web/pt) |
-| 🇨🇳 简体中文 | `zh` | 19,660 / 19,709 | [![简体中文](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=zh)](https://translate.flowplan.org/c/flowplan-web/zh) |
-| 🇷🇺 Русский | `ru` | 19,660 / 19,709 | [![Русский](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=ru)](https://translate.flowplan.org/c/flowplan-web/ru) |
-| 🇹🇼 繁體中文 | `zh-Hant` | 19,660 / 19,709 | [![繁體中文](https://translate.flowplan.org/api/badge?component=flowplan-web&lang=zh-Hant)](https://translate.flowplan.org/c/flowplan-web/zh-Hant) |
+| 🇩🇪 Deutsch（内置） | `de` | 19,709 / 19,709 | 100% |
+| 🇬🇧 English（内置） | `en` | 19,709 / 19,709 | 100% |
+| 🇺🇸 English (US)（内置） | `en-US` | 19,709 / 19,709 | 100% |
+| 🇪🇸 Español | `es` | 19,708 / 19,709 | 99% |
+| 🇫🇷 Français | `fr` | 19,660 / 19,709 | 99% |
+| 🇵🇱 Polski | `pl` | 19,660 / 19,709 | 99% |
+| 🇵🇹 Português | `pt` | 19,660 / 19,709 | 99% |
+| 🇨🇳 简体中文 | `zh` | 19,709 / 19,709 | 100% |
+| 🇷🇺 Русский | `ru` | 19,660 / 19,709 | 99% |
+| 🇹🇼 繁體中文 | `zh-Hant` | 19,660 / 19,709 | 99% |
 
-Help translate on [translate.flowplan.org](https://translate.flowplan.org) – sign in with GitHub; every change arrives as a pull request.
+也可用 GitHub 账号登录[上游翻译平台](https://translate.flowplan.org)，为原项目提交译文。
 
-<sub>Generated from `locales/` with `npm run i18n:readme`; the badges show the current state on translate.flowplan.org.</sub>
+<sub>数据由 <code>npm run i18n:readme</code> 生成，统计本仓语言目录中非空的译文条目。覆盖率向下取整，不代表人工审校进度。</sub>
 <!-- i18n:end -->
 
-### Contributors
+</details>
+
+## 社区与许可
+
+感谢 [Yannic Schuller](https://github.com/yannicschuller) 和所有 [Flowplan 上游贡献者](https://github.com/yannicschuller/flowplan/graphs/contributors)。LastDreamTeam 维护 LD 版的中文本地化、更新与发行。
+
+[LD 维护仓库](https://github.com/LastDreamTeam/flowplan_LDVersion) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md) · [上游社区](https://discord.gg/bCEdB6MPrR) · [支持原作者](https://github.com/sponsors/yannicschuller)
+
+请按[安全报告说明](SECURITY.md)私下报告漏洞。公开反馈时，请先移除令牌、密码及个人数据。
 
 <!-- contributors:start -->
 <p>
@@ -631,28 +330,4 @@ Help translate on [translate.flowplan.org](https://translate.flowplan.org) – s
 </p>
 <!-- contributors:end -->
 
-### Star history
-
-<a href="https://www.star-history.com/#yannicschuller/flowplan&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yannicschuller/flowplan&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yannicschuller/flowplan&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=yannicschuller/flowplan&type=Date" />
-  </picture>
-</a>
-
-## Support Flowplan
-
-Flowplan is built in spare time. If it is useful to you, [sponsoring on GitHub](https://github.com/sponsors/yannicschuller) helps pay for servers and the Apple developer account – and buys time for new features. Not the sponsoring kind? Starring the repository, reporting bugs, [translating](#help-translate) and telling others about Flowplan help just as much. Thank you!
-
-## Contributing, security and licence
-
-Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md).
-
-Flowplan is free software under the [GNU Affero General Public License v3.0](LICENSE). If you run a modified version as a network service, you must make its source code available to its users. The n8n node in `integrations/n8n` is MIT-licensed, as n8n requires for community nodes.
-
----
-
-<div align="center">
-<sub>Free software under the <a href="LICENSE">GNU AGPL-3.0</a> · made with ♥ in Germany · <a href="https://github.com/sponsors/yannicschuller">♥ Sponsor</a></sub>
-</div>
+Flowplan 采用 [GNU AGPL-3.0-only](LICENSE)。向网络用户提供修改版时，请确保用户可以获取对应的完整源码。[第三方组件声明](THIRD_PARTY_NOTICES.md) · [n8n 集成许可](integrations/n8n/LICENSE)

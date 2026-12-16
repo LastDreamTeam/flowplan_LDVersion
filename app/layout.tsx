@@ -74,7 +74,7 @@ import "./checklist-view.css";
 import "./record-activity.css";
 import "./desktop-chrome.css";
 import "./branding.css";
-import { requestLocale } from "@/lib/i18n-server";
+import { requestLanguage, requestLocale } from "@/lib/i18n-server";
 import { localeTag, translate } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { LocaleProvider } from "@/components/i18n";
@@ -167,7 +167,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const locale = await requestLocale();
+  const { locale, automatic } = await requestLanguage();
   // The page's own scripts carry the nonce of the Content Security Policy (proxy.ts).
   const nonce = (await headers()).get("x-nonce") || undefined;
   const catalog = await catalogScript(locale);
@@ -214,7 +214,7 @@ export default async function RootLayout({
         {brandCss && <style data-branding="" dangerouslySetInnerHTML={{ __html: brandCss }} />}
       </head>
       <body>
-        <LocaleProvider locale={locale}>
+        <LocaleProvider locale={locale} automatic={automatic}>
           <BrandProvider brand={{ name: brand?.name || "", logo: brand?.logo || null, appName: brand?.appName || DEFAULT_APP_NAME }}>
           <NativeAppZoomLock />
           {/* Press feedback under a finger and ticks in the app (#777). */}

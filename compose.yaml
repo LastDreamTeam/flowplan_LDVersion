@@ -8,15 +8,15 @@
 # <APP_URL>/register?setup=<token> – otherwise whoever opens the address first
 # becomes the administrator.
 #
-# Uses the prebuilt image from GitHub. To build from this checkout instead:
+# 从本仓库 main_ld 源码构建。更新后重新构建：
 #   docker compose up -d --build
 # Put a reverse proxy with HTTPS in front (Caddy, Traefik, nginx, Coolify …):
 # the port is bound to 127.0.0.1 only. Run exactly one instance (SQLite).
 services:
   flowplan:
-    image: ghcr.io/yannicschuller/flowplan:${FLOWPLAN_VERSION:-latest}
+    image: flowplan-ld:local
     build: .
-    pull_policy: missing
+    pull_policy: build
     env_file: .env
     environment:
       FLOWPLAN_DATA_DIR: /app/data

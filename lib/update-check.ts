@@ -1,3 +1,4 @@
+import { LD_BRANCH, LD_REPOSITORY, ldVersion } from "./ld-release";
 import { buildInfo } from "./build-info";
 import { releaseChannel } from "./about";
 import { all, one, run } from "./db";
@@ -7,8 +8,8 @@ import { ct } from "./content-locale";
 
 // Whether a newer Flowplan release than the running one exists, for the
 // instance's administrators (Settings → Instanz auf einen Blick, Instanz →
-// Name & Version, monitoring, the admin app). The server asks GitHub's
-// Releases API for the latest release at most once a day – the time and the
+// Name & Version, monitoring, the admin app). The server reads the main_ld
+// release manifest from GitHub at most once a day – the time and the
 // last good answer are kept in instance_state, so a restart does not ask
 // again and the replicas of a cluster share one answer (the first to claim
 // the day asks, the others read). The request carries nothing about the
@@ -35,19 +36,22 @@ export type UpdateStatus = {
 type Release = { version: string; url: string; name: string; publishedAt: string | null; security: string[] };
 type Stored = { checkedAt: number; release: Release | null };
 
-export const RELEASES_URL = "https://api.github.com/repos/yannicschuller/flowplan/releases/latest";
+export const RELEASES_URL = `https://raw.githubusercontent.com/${LD_REPOSITORY}/${LD_BRANCH}/ld-release.json`;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 // "Jetzt prüfen": at most one question to GitHub per minute and instance.
 export const CHECK_NOW_MS = 60 * 1000;
 const TIMEOUT_MS = 5000;
-const STATE_KEY = "updateCheck";
-const LATER_PREFIX = "updateLater:";
+// Do not reuse a cached upstream announcement from before the LD switch.
+const STATE_KEY = "updateCheck:ld";
+const LATER_PREFIX = "updateLater:ld:";
 const MAX_BODY = 1_000_000;
 
 // 1.2.3 and 1.2.3-beta.1 (with or without "v"); null for anything else.
 function parse(version: string) {
-  const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+.*)?$/.exec(version.trim());
-  return m ? { core: [+m[1], +m[2], +m[3]], pre: m[4] ? m[4].split(".") : [] } : null;
+  const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+(.*))?$/.exec(version.trim());
+  if (!m) return null;
+  const ld = Number(/^ld\.([1-9]\d{0,8})$/.exec(m[5] ?? "")?.[1] ?? 0);
+  return { core: [+m[1], +m[2], +m[3]], pre: m[4] ? m[4].split(".") : [], ld };
 }
 // Semantic versioning order: below 0 when a is older than b. A pre-release
 // comes before its release (1.2.0-beta.1 < 1.2.0). Unreadable versions count
@@ -57,6 +61,8 @@ export function compareVersions(a: string, b: string) {
     y = parse(b);
   if (!x || !y) return 0;
   for (let i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return x.core[i] - y.core[i];
+  // Break ties between stable builds by LD revision only. Ignore unrelated metadata.
+  if (!x.pre.length && !y.pre.length) return x.ld - y.ld;
   if (!x.pre.length || !y.pre.length) return y.pre.length - x.pre.length;
   for (let i = 0; i < Math.max(x.pre.length, y.pre.length); i++) {
     const p = x.pre[i],
@@ -108,7 +114,7 @@ const debug = (message: string) => console.debug(`Flowplan update check: ${messa
 export function securityLines(body: unknown): string[] {
   if (typeof body !== "string" || !body) return [];
   const lines = body.slice(0, MAX_BODY).split(/\r?\n/);
-  const start = lines.findIndex((l) => /^\s{0,3}#{1,6}\s*(security|sicherheit)\b/i.test(l));
+  const start = lines.findIndex((l) => /^\s{0,3}#{1,6}\s*(?:安全更新|安全修复|(?:security|sicherheit)\b)/i.test(l));
   if (start < 0) return [];
   const out: string[] = [];
   for (const line of lines.slice(start + 1)) {
@@ -132,16 +138,18 @@ const text = (value: unknown, max: number) => (typeof value === "string" ? value
 
 // The latest release from an answer of the Releases API; null when it is
 // none (a draft, a pre-release, no version tag).
-export function releaseFrom(data: unknown): Release | null {
+export function releaseFrom(data: unknown, requireLd = false): Release | null {
   if (!data || typeof data !== "object") return null;
   const d = data as Record<string, unknown>;
-  const version = text(d.tag_name, 64).replace(/^v/, "");
+  const ld = ldVersion(data);
+  if (!ld && requireLd) return null;
+  const version = ld ?? text(d.tag_name, 64).replace(/^v/, "");
   const p = parse(version);
   if (!p || p.pre.length || d.draft || d.prerelease) return null;
   const url = text(d.html_url, 500);
   const published = text(d.published_at, 40);
   return {
-    version: `${p.core.join(".")}`,
+    version: ld ?? p.core.join("."),
     url: /^https:\/\/[^\s"'<>]+$/.test(url) ? url : "",
     name: text(d.name, 120),
     publishedAt: published && !Number.isNaN(Date.parse(published)) ? new Date(published).toISOString() : null,
@@ -179,7 +187,7 @@ async function ask(fetcher: typeof fetch, url: string): Promise<Release | null> 
     // Nothing about the instance: a fixed User-Agent (GitHub requires one),
     // no cookies, no referrer, no credentials.
     const res = await fetcher(url, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "Flowplan" },
+      headers: { Accept: url === RELEASES_URL ? "application/json" : "application/vnd.github+json", "User-Agent": "Flowplan" },
       credentials: "omit",
       referrerPolicy: "no-referrer",
       cache: "no-store",
@@ -191,7 +199,7 @@ async function ask(fetcher: typeof fetch, url: string): Promise<Release | null> 
     }
     const body = await res.text();
     if (body.length > MAX_BODY) return null;
-    const release = releaseFrom(JSON.parse(body));
+    const release = releaseFrom(JSON.parse(body), url === RELEASES_URL);
     if (!release) debug("no stable release in the answer");
     return release;
   } catch (e) {

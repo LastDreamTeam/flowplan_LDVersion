@@ -17,7 +17,7 @@ test("an ended session leads to the sign-in page", async ({ page, context }) => 
   const pageId = (await created.json()).id;
   await page.goto(`/#page=${pageId}`);
   await expect(page.getByLabel("Dokumentinhalt", { exact: true })).toBeVisible();
-  await context.clearCookies();
+  await context.clearCookies({ name: /^(?!flowplan-lang$)/ });
   // Any request now fails with 401: e.g. adding a favourite.
   // The next request of the app fails with 401 – a background request may
   // already have shown the banner.

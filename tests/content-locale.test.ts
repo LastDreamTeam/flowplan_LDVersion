@@ -4,9 +4,10 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 process.env.FLOWPLAN_DATA_DIR = mkdtempSync(join(tmpdir(), "flowplan-locale-"));
+const { inRequestScope } = await import("./helpers/next-request");
 const { run, id, all, one } = await import("../lib/db");
 const { ensureWorkspace } = await import("../lib/seed");
-const { withContentLocale, localeOfRequest } = await import("../lib/content-locale");
+const { withContentLocale, localeOfRequest, withRequestLocale } = await import("../lib/content-locale");
 const { isAutoDayTitle, dayTitle } = await import("../lib/journal-title");
 
 const user = async (name: string) => {
@@ -36,11 +37,42 @@ test("the first workspace follows the reader's language", async () => {
   assert.deepEqual(fields[1].options, ["Not started", "In progress", "Done"]);
 });
 
-test("the language of a request: cookie first, then the browser", () => {
+test("the sign-in page starts in Chinese and a saved profile still wins over an old cookie", async () => {
+  const { requestLanguage } = await import("../lib/i18n-server");
+  const { createSession, cookieName } = await import("../lib/auth");
+  const { setFixedLanguage } = await import("../lib/user-locale");
+  const resolve = async (cookie = "") => {
+    const req = new Request("https://flowplan.example.test/", { headers: { cookie, "accept-language": "en-US" } });
+    const { value, settled } = await inRequestScope(req, requestLanguage);
+    await settled;
+    return value;
+  };
+  assert.deepEqual(await resolve(), { locale: "zh", automatic: false });
+  assert.deepEqual(await resolve("flowplan-lang=fr"), { locale: "fr", automatic: false });
+  assert.deepEqual(await resolve("flowplan-lang=auto"), { locale: "en-US", automatic: true });
+  const uid = await user("Profile");
+  await setFixedLanguage(uid, "es");
+  const { token } = await createSession(uid, [], undefined, {}, new Headers());
+  assert.deepEqual(await resolve(`${cookieName}=${token}; flowplan-lang=auto`), { locale: "es", automatic: false });
+});
+
+test("a new browser creates its first workspace in Chinese even on an English device", async () => {
+  const uid = await user("LD");
+  const request = new Request("http://x/api/bootstrap", { headers: { "sec-fetch-mode": "cors", "accept-language": "en-US" } });
+  await withRequestLocale(async () => await ensureWorkspace(uid))(request);
+  assert.ok((await titles(uid)).includes("欢迎使用 Flowplan"));
+});
+
+test("the web interface follows explicit choices, while API clients can negotiate a language", () => {
   const req = (headers: Record<string, string>) => new Request("http://x/", { headers });
   assert.equal(localeOfRequest(req({ cookie: "a=1; flowplan-lang=en", "accept-language": "de" })), "en");
   assert.equal(localeOfRequest(req({ "accept-language": "de-DE" })), "de");
   assert.equal(localeOfRequest(req({})), "en");
+  const browser = { "sec-fetch-mode": "cors", "accept-language": "en-US" };
+  assert.equal(localeOfRequest(req(browser)), "zh");
+  assert.equal(localeOfRequest(req({ ...browser, authorization: "Bearer test" })), "en-US");
+  assert.equal(localeOfRequest(req({ ...browser, cookie: "flowplan-lang=auto" })), "en-US");
+  assert.equal(localeOfRequest(req({ ...browser, cookie: "flowplan-lang=fr" })), "fr");
 });
 
 test("journal days keep their automatic title in both languages", () => {

@@ -5,14 +5,16 @@ import { test, expect } from "@playwright/test";
 test("the language menu on the sign-in page switches the language", async ({ page, context }, info) => {
   const origin = process.env.TEST_BASE_URL || "http://127.0.0.1:3000";
   await context.clearCookies();
+  await context.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9" });
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Sprache: Deutsch" });
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh");
+  const trigger = page.getByRole("button", { name: "语言: 简体中文" });
   await expect(trigger).toBeVisible({ timeout: 30_000 });
-  await expect(trigger).toContainText("DE");
+  await expect(trigger).toContainText("ZH");
   await trigger.click();
   const menu = page.getByRole("menu");
   await expect(menu.getByRole("menuitemradio")).toHaveCount(10);
-  await expect(menu.getByRole("menuitemradio", { name: "Deutsch" })).toHaveAttribute("aria-checked", "true");
+  await expect(menu.getByRole("menuitemradio", { name: "简体中文" })).toHaveAttribute("aria-checked", "true");
   await page.waitForTimeout(400); // the menu fades in
   await page.screenshot({ path: `test-results/language-menu/${info.project.name}-login.png` });
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
@@ -84,5 +86,6 @@ test("Русский in the settings switches the interface to Russian", async (
   await expect(russian).toBeAttached({ timeout: 60_000 });
   await page.locator(".language-select").click();
   await page.locator(".fp-select-list").getByText(/^🌐/).click();
-  await expect(page.locator("html")).not.toHaveAttribute("lang", "ru", { timeout: 30_000 });
+  await expect(page.locator("html")).toHaveAttribute("lang", "de", { timeout: 30_000 });
+  expect((await page.context().cookies(origin)).find((c) => c.name === "flowplan-lang")?.value).toBe("auto");
 });

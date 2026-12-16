@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "improvements": [
+    {
+      "de": "Vereinfachtes Chinesisch ist die Standardsprache. Deine bisherige Sprachauswahl bleibt erhalten.",
+      "en": "Simplified Chinese is now the default language. Your existing language choice is preserved.",
+      "zh": "默认使用简体中文，保留你已选择的语言。"
+    },
+    {
+      "de": "Die Verwaltung sucht im LD-Projekt nach neuen Versionen und zeigt die passende Anleitung zum Aktualisieren.",
+      "en": "Administrators now see updates and upgrade instructions from the LD project.",
+      "zh": "管理员可以从 main_ld 检查 LD 版本更新，查看对应的升级说明。"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ import { compareVersions } from "./update-check";
 import { RELEASE_NOTE_SECTIONS, type ReleaseNoteItem, type ReleaseNotes, type UpdateNotesLevel } from "./update-notes-pref";
 
 // "0.9.4", "1.0.0-beta.1" – what a file name may be.
-export const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+export const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+|\+ld\.[1-9]\d{0,8})?$/;
 export const isVersion = (value: unknown): value is string => typeof value === "string" && VERSION_PATTERN.test(value);
 const isPreRelease = (version: string) => version.includes("-");
 
@@ -66,7 +66,7 @@ export const RELEASE_NOTES_DIR = join(process.cwd(), "release-notes");
 export const UNRELEASED_DIR_NAME = "unreleased";
 
 const nextPatch = (version: string) => {
-  const [major, minor, patch] = version.split(/[.-]/).map(Number);
+  const [major, minor, patch] = version.split(/[.+-]/).map(Number);
   return `${major}.${minor}.${patch + 1}`;
 };
 
@@ -166,4 +166,4 @@ export function notesForLevel(list: ReleaseNotes[], level: UpdateNotesLevel): Re
 }
 
 // The full changelog on GitHub (the dialog's link).
-export const CHANGELOG_URL = "https://github.com/yannicschuller/flowplan/blob/main/CHANGELOG.md";
+export { LD_CHANGELOG as CHANGELOG_URL } from "./ld-release";

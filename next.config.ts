@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { ldVersion } from "./lib/ld-release";
 import { zhHantCatalogComplete } from "./lib/zh-hant-auto";
 
 // What is running, shown in the administration: the version from
-// package.json and the commit – from the build (GIT_COMMIT in our Docker
+// ld-release.json and the commit – from the build (GIT_COMMIT in our Docker
 // workflow, SOURCE_COMMIT in Coolify) or from the checkout.
 function gitCommit() {
   const given = process.env.GIT_COMMIT || process.env.SOURCE_COMMIT;
@@ -16,6 +17,10 @@ function gitCommit() {
   }
 }
 const pkg = JSON.parse(readFileSync("./package.json", "utf8")) as { version: string };
+const buildVersion = ldVersion(JSON.parse(readFileSync("./ld-release.json", "utf8")));
+if (!buildVersion || !buildVersion.startsWith(pkg.version + "+ld.")) {
+  throw new Error("ld-release.json must identify a stable main_ld release matching package.json");
+}
 
 // Next.js's skew protection (deploymentId): during a rolling update a page
 // of one version may reach an instance of another. With an id, Next.js
@@ -34,7 +39,7 @@ function deploymentId(): string | undefined {
   const given = (process.env.FLOWPLAN_DEPLOYMENT_ID || process.env.NEXT_DEPLOYMENT_ID || "").trim();
   if (given.toLowerCase() === "off") return undefined;
   const commit = gitCommit().trim().slice(0, 12);
-  const id = given || (commit ? `v${pkg.version}-${commit}` : "");
+  const id = given || (commit ? `v${buildVersion}-${commit}` : "");
   return id ? id.replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 64) : undefined;
 }
 const deployment = deploymentId();
@@ -67,7 +72,7 @@ const config: NextConfig = {
   // No "X-Powered-By: Next.js": visitors learn nothing about the stack (#41).
   poweredByHeader: false,
   env: {
-    FLOWPLAN_VERSION: pkg.version,
+    FLOWPLAN_VERSION: buildVersion,
     FLOWPLAN_COMMIT: gitCommit(),
     // The deployment id above ("" without one): the offline copy's file list
     // names the app's files as the page asks for them (lib/offline-assets-server.ts).

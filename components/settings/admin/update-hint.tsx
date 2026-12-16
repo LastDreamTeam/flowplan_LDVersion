@@ -3,7 +3,7 @@
 // (lib/update-check.ts): which version, the running one, the release
 // notes, the security lines of the release with a badge, the update command
 // to copy for the way the instance is installed (lib/update-howto.ts: Docker
-// Compose, Helm; none for the others) and the docs page on updating. On the instance's overview
+// Compose only) and the docs page on updating. On the instance's overview
 // (components/settings/start.tsx, loaded only when there is a hint) with
 // "Später", which puts off this version for this administrator; in
 // Instanz → Name & Version always.
@@ -14,11 +14,10 @@ import { updateHowTo } from "@/lib/update-howto";
 import { useT } from "../../i18n";
 import { StatusBadge } from "../../settings-ui";
 import { copyRefusedText, copyToClipboard } from "../../clipboard-fallback";
-import { useDocs } from "./parts";
+import { LD_UPDATE_GUIDE } from "@/lib/ld-release";
 
 export default function UpdateHintCard({ hint, onLater, installMethod }: { hint: UpdateHint; onLater?: () => void; installMethod?: string | null }) {
   const t = useT();
-  const docs = useDocs();
   // Unknown (an older answer): Docker Compose, the usual way.
   const howTo = updateHowTo(installMethod ?? "docker");
   const command = howTo.command;
@@ -79,7 +78,7 @@ export default function UpdateHintCard({ hint, onLater, installMethod }: { hint:
             {t("Versionshinweise", "Release notes")}
           </a>
         )}
-        <a href={docs(howTo.page, howTo.anchorDe, howTo.anchorEn)} target="_blank" rel="noreferrer">
+        <a href={LD_UPDATE_GUIDE} target="_blank" rel="noreferrer">
           {t("So aktualisierst du", "How to update")}
         </a>
         {onLater && (

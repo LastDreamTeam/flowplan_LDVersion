@@ -25,7 +25,7 @@ import { useInFlowplanApp } from "@/lib/native-app";
 import { CircleHalf, Gift, Keyboard, Moon, Sun } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGES, LOCALES, isLocale } from "@/lib/i18n";
-import { clearLocale, setLocale, useT } from "../../i18n";
+import { clearLocale, setLocale, useLanguageChoice, useT } from "../../i18n";
 import { Select } from "../../select";
 import { SECTION_TABS } from "@/lib/settings-tabs";
 import { SettingsTabs } from "../settings-tabs";
@@ -86,6 +86,7 @@ export default function AppearanceSection() {
   // Inside the apps "automatic" follows the device, not a browser.
   const inApp = useInFlowplanApp();
   const { boot, mutate, theme, setTheme } = useUserSettings();
+  const languageChoice = useLanguageChoice(boot.language);
   const [status, run] = useSaveState();
   const [lookStatus, runLook] = useSaveState();
   const [fontStatus, runFont] = useSaveState();
@@ -668,7 +669,7 @@ export default function AppearanceSection() {
                   className={`language-select ${CONTROL.md}`}
                   name="profile-language"
                   aria-label={t("Sprache", "Language")}
-                  value={boot.language ?? ""}
+                  value={languageChoice}
                   onChange={(e) => {
                     const value = isLocale(e.target.value) ? e.target.value : null;
                     void run(async () => {

@@ -1,7 +1,7 @@
 import { test, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer, type IncomingHttpHeaders } from "node:http";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Identity } from "../lib/types";
@@ -10,7 +10,8 @@ import type { Identity } from "../lib/types";
 // of GitHub's Releases API – never the network.
 process.env.FLOWPLAN_DATA_DIR = mkdtempSync(join(tmpdir(), "flowplan-update-check-"));
 const { run, id } = await import("../lib/db");
-const { compareVersions, knownUpdate, releaseFrom, resetUpdateCheck, securityLines, updateFor, updateHintFor, updateStatus, DAY_MS, RELEASES_URL } = await import("../lib/update-check");
+const { checkUpdateNow, compareVersions, knownUpdate, releaseFrom, resetUpdateCheck, securityLines, updateFor, updateHintFor, updateStatus, DAY_MS, RELEASES_URL } = await import("../lib/update-check");
+const { ldVersion } = await import("../lib/ld-release");
 const { saveInstanceSettings } = await import("../lib/instance-settings");
 const { command, bootstrap } = await import("../lib/api");
 const { adminSummaryFor } = await import("../lib/admin-summary");
@@ -125,7 +126,7 @@ test("the request carries nothing about the instance", async () => {
   assert.equal(headers.origin, undefined);
   const all = JSON.stringify(headers) + url;
   for (const secret of ["0.12.3", "flowplan.example.test", admin.id, "0.12"]) assert.ok(!all.includes(secret), `${secret} in ${all}`);
-  assert.equal(RELEASES_URL, "https://api.github.com/repos/yannicschuller/flowplan/releases/latest");
+  assert.equal(RELEASES_URL, "https://raw.githubusercontent.com/LastDreamTeam/flowplan_LDVersion/main_ld/ld-release.json");
 });
 
 test("GitHub is asked at most once a day, also across restarts", async () => {
@@ -248,4 +249,56 @@ test("only instance administrators get the hint; Später is per administrator an
   // … a newer version shows again.
   assert.equal((await updateHintFor(admin.id, { ...update, latest: "0.12.5" }))?.later, false);
   assert.deepEqual(await command(admin, { action: "admin.updateLater" }), { ok: false });
+});
+
+test("the built-in feed reads only main_ld and compares stable LD revisions numerically", async () => {
+  delete process.env.FLOWPLAN_UPDATE_URL;
+  process.env.FLOWPLAN_VERSION = "0.14.3+ld.2";
+  const manifest = JSON.parse(readFileSync("ld-release.json", "utf8"));
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.ok(ldVersion(manifest)?.startsWith(pkg.version + "+ld."));
+  const response = {
+    ...manifest,
+    tag_name: "ld-0.14.3.10",
+    html_url: "https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.10",
+    body: "### 安全更新\n- 修复示例",
+  };
+  const seen: string[] = [];
+  const fetcher: typeof fetch = async (url, init) => {
+    seen.push(String(url));
+    assert.equal(init?.credentials, "omit");
+    return Response.json(response);
+  };
+  const now = Date.now();
+  // Old upstream state must not suppress an LD check or be shown as an LD update.
+  await run(
+    "INSERT INTO instance_state(key,value) VALUES('updateCheck',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+    JSON.stringify({ checkedAt: now, release: { version: "99.9.9" } }),
+  );
+  assert.equal(await knownUpdate(), null);
+  const update = await updateStatus(fetcher, now);
+  assert.deepEqual(seen, ["https://raw.githubusercontent.com/LastDreamTeam/flowplan_LDVersion/main_ld/ld-release.json"]);
+  assert.ok(update);
+  assert.equal(update.latest, "0.14.3+ld.10");
+  assert.equal(update.url, response.html_url);
+  assert.equal((await checkUpdateNow(fetcher, now + 60_000)).update?.latest, update.latest);
+  assert.deepEqual(seen, [RELEASES_URL, RELEASES_URL]);
+  assert.deepEqual(update.security, ["修复示例"]);
+  assert.equal((await knownUpdate())?.latest, "0.14.3+ld.10");
+  assert.equal(updateFor("0.14.3+ld.10", "release", { version: update.latest }), null);
+  assert.ok(compareVersions("0.14.4+ld.1", "0.14.3+ld.10") > 0);
+  assert.ok(compareVersions("0.14.3+ld.1", "0.14.3") > 0);
+  assert.equal(compareVersions("0.14.3+other.5", "0.14.3"), 0);
+});
+
+test("the default feed rejects other branches, upstream tags, draft releases and mismatched links", async () => {
+  delete process.env.FLOWPLAN_UPDATE_URL;
+  const manifest = JSON.parse(readFileSync("ld-release.json", "utf8"));
+  for (const override of [
+    { target_commitish: "main" }, { tag_name: "v88.9.5" }, { draft: true }, { prerelease: true },
+    { html_url: "https://github.com/yannicschuller/flowplan/releases/latest" }, { tag_name: "ld-0.14.3.0" },
+  ]) {
+    await resetUpdateCheck();
+    assert.equal(await updateStatus(async () => Response.json({ ...manifest, ...override })), null);
+  }
 });

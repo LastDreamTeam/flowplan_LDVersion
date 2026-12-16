@@ -19,9 +19,9 @@ import { api, Modal, reportError } from "./ui";
 import { LOCALE_TAG } from "@/lib/locale-tag";
 import { useWhatsNewRequests } from "@/lib/update-notes-client";
 import { noteText, RELEASE_NOTE_SECTIONS, type ReleaseNotes, type ReleaseNoteSection, type UpdateNotesBoot } from "@/lib/update-notes-pref";
+import { LD_CHANGELOG as CHANGELOG } from "@/lib/ld-release";
 
 const ISSUES = "https://github.com/yannicschuller/flowplan/issues/";
-const CHANGELOG = "https://github.com/yannicschuller/flowplan/blob/main/CHANGELOG.md";
 
 const ICONS: Record<ReleaseNoteSection, ComponentType<IconProps>> = {
   breaking: Warning,

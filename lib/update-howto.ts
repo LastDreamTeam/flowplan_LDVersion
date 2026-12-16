@@ -4,7 +4,9 @@
 // "coolify" …), otherwise detected ("docker", "kubernetes", "podman",
 // "no container"). A command only where the docs name one for that way of
 // running Flowplan; otherwise the docs page alone. Shared by server and
-// browser: no imports.
+// browser. The LD build is distributed as source, not as a Helm image.
+import { LD_BRANCH, LD_URL } from "./ld-release";
+
 export type UpdateHowTo = {
   kind: "docker" | "helm" | "coolify" | "other";
   // The command to copy; "" when there is none.
@@ -15,8 +17,8 @@ export type UpdateHowTo = {
   anchorEn?: string;
 };
 
-export const DOCKER_UPDATE_COMMAND = "docker compose pull && docker compose up -d";
-export const HELM_UPDATE_COMMAND = "helm upgrade flowplan deploy/helm/flowplan -n flowplan -f my-values.yaml";
+export const DOCKER_UPDATE_COMMAND = `test -z "$(git status --porcelain)" && test "$(git branch --show-current)" = ${LD_BRANCH} && git pull --ff-only ${LD_URL}.git ${LD_BRANCH} && docker compose up -d --build flowplan`;
+export const HELM_UPDATE_COMMAND = "";
 
 export function updateHowTo(method: string | null | undefined): UpdateHowTo {
   const m = (method || "").trim().toLowerCase();

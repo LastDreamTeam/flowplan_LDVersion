@@ -1,0 +1,38 @@
+name: 同步 Flowplan 上游到 main
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ld-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'LastDreamTeam/flowplan_LDVersion' && github.ref == 'refs/heads/main_ld'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 仅允许 main 快进，上游代码不在此任务中执行
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo" --jq .parent.full_name)" = yannicschuller/flowplan
+          base=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          head=$(gh api repos/yannicschuller/flowplan/git/ref/heads/main --jq .object.sha)
+          if [ "$head" = "$base" ]; then
+            echo 'main 已是最新版本'
+            exit 0
+          fi
+          test "$(gh api "$repo/compare/$base...$head" --jq .status)" = ahead || {
+            echo "::error::main 与上游存在分歧，已保留原分支"
+            exit 1
+          }
+          gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$head" -F force=false --jq .object.sha
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$head"

@@ -8,7 +8,7 @@ import { formatDateTime } from "@/lib/clock";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { ArrowCircleUp, ArrowSquareOut, Gift, Heart } from "@phosphor-icons/react";
 import { openWhatsNew } from "@/lib/update-notes-client";
-import { DISCORD_URL, ISSUES_URL, LICENSE_URL, SPONSOR_URL, hideSponsorInPage } from "@/lib/about";
+import { DISCORD_URL, GITHUB_URL, ISSUES_URL, LICENSE_URL, SPONSOR_URL, hideSponsorInPage } from "@/lib/about";
 import { LOCALE_TAG } from "@/lib/locale-tag";
 import { useLocale, useT } from "../../i18n";
 import { docsLanguage } from "@/lib/i18n";
@@ -40,7 +40,7 @@ export default function AboutSection() {
   const inApp = useSyncExternalStore(noSubscribe, () => hideSponsorInPage(), () => false);
   const docsUrl = `https://docs.flowplan.org/${docsLanguage(locale)}`;
   const sponsor = !!about?.sponsor && !inApp;
-  const source = about?.sourceUrl || "https://github.com/yannicschuller/flowplan";
+  const source = about?.sourceUrl || GITHUB_URL;
   const channel = about?.channel === "beta" ? t("Beta", "Beta") : about?.channel === "release" ? t("Release", "Release") : "";
   return (
     <>

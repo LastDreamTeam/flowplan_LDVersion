@@ -3,8 +3,8 @@
 // catalogue in locales/<code>.json keyed by the English text, maintained
 // with `npm run i18n` and any translation tool (docs: Translations). A text
 // missing from a catalogue shows in English. The language comes from the
-// "flowplan-lang" cookie (the reader's or the profile's choice) or the
-// browser; English for languages Flowplan does not speak.
+// profile or "flowplan-lang" cookie. The LD interface opens in Simplified
+// Chinese. Browser detection is still available as an explicit choice.
 import { translateCatalog } from "./i18n-catalogs";
 import { zhHantAutoDetect } from "./zh-hant-auto";
 
@@ -60,6 +60,15 @@ export function textLanguage(tag: string): string {
 }
 export const LOCALES = Object.keys(LANGUAGES) as Locale[];
 export const LOCALE_COOKIE = "flowplan-lang";
+export const DEFAULT_INTERFACE_LOCALE: Locale = "zh";
+export const BROWSER_LANGUAGE = "auto";
+
+// A first visit is different from a deliberate choice to follow this browser.
+// Keep pickLocale for device and API clients that negotiate their own language.
+export function interfaceLocale(cookie?: string | null, acceptLanguage?: string | null): Locale {
+  if (cookie === BROWSER_LANGUAGE) return pickLocale(null, acceptLanguage);
+  return isLocale(cookie) ? cookie : DEFAULT_INTERFACE_LOCALE;
+}
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && Object.hasOwn(LANGUAGES, value);

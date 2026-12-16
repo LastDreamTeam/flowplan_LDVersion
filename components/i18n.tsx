@@ -6,14 +6,26 @@ import { safeCollisionPadding } from "./safe-area";
 import { createContext, useContext, useMemo } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { CaretDown, Check } from "@phosphor-icons/react";
-import { LANGUAGES, LOCALES, LOCALE_COOKIE, isLocale, translate, type Locale } from "@/lib/i18n";
+import { BROWSER_LANGUAGE, DEFAULT_INTERFACE_LOCALE, LANGUAGES, LOCALES, LOCALE_COOKIE, isLocale, translate, type Locale } from "@/lib/i18n";
 import { translateLabel } from "@/lib/i18n-labels";
 import { saveStatusLabel, saveStatusOf, type SaveStatus } from "@/lib/save-status";
 
-const LocaleContext = createContext<Locale>("de");
+const LocaleContext = createContext<Locale>(DEFAULT_INTERFACE_LOCALE);
+const AutomaticContext = createContext(false);
 
-export function LocaleProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
+export function LocaleProvider({ locale, automatic = false, children }: { locale: Locale; automatic?: boolean; children: React.ReactNode }) {
+  return (
+    <AutomaticContext.Provider value={automatic}>
+      <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>
+    </AutomaticContext.Provider>
+  );
+}
+// A new visitor sees the active language in Settings and onboarding. Only
+// show the automatic choice when the visitor actually selected it.
+export function useLanguageChoice(fixed?: Locale | null) {
+  const locale = useLocale();
+  const automatic = useContext(AutomaticContext);
+  return fixed ?? (automatic ? "" : locale);
 }
 export function useLocale() {
   return useContext(LocaleContext);
@@ -34,11 +46,11 @@ export function useT() {
 // Stores the language for this address. Copies of the cookie for parent
 // domains (flowplan.org shares one with the website and the docs) are
 // removed, so the server never reads an older one.
-export function writeLocaleCookie(locale: Locale | null) {
+export function writeLocaleCookie(locale: Locale | typeof BROWSER_LANGUAGE) {
   const parts = location.hostname.split(".");
   for (let i = 0; i < parts.length - 1; i++)
     document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0; samesite=lax; domain=${parts.slice(i).join(".")}`;
-  document.cookie = `${LOCALE_COOKIE}=${locale ?? ""}; path=/; max-age=${locale ? 31536000 : 0}; samesite=lax`;
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
 }
 export function setLocale(locale: Locale) {
   writeLocaleCookie(locale);
@@ -46,7 +58,7 @@ export function setLocale(locale: Locale) {
 }
 // Back to the browser's language.
 export function clearLocale() {
-  writeLocaleCookie(null);
+  writeLocaleCookie(BROWSER_LANGUAGE);
   location.reload();
 }
 // "🇩🇪 DE ▾": a small menu of all languages (flag and own name), so the

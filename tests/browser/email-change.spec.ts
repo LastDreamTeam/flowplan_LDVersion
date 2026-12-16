@@ -127,7 +127,7 @@ test("the link to the new address changes nothing until its button is pressed", 
       db.close();
     }
     // Opened signed out, as from another device.
-    await context.clearCookies();
+    await context.clearCookies({ name: /^(?!flowplan-lang$)/ });
     await page.goto(`${origin}/email-change?token=${token}`);
     await expect(page.getByRole("heading", { name: "Neue E-Mail-Adresse bestätigen" })).toBeVisible();
     const check = database();

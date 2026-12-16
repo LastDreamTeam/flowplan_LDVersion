@@ -10,16 +10,17 @@
 //   ("FlowplanMobile/<version>", lib/app-safe-areas.ts); the page checks
 //   window.FlowplanApp as well (hideSponsorInPage). Browsers and the desktop
 //   app show it.
+import { LD_URL } from "./ld-release";
 import { buildInfo } from "./build-info";
 
 // No server-only imports: the settings page and the sign-in page use the
 // addresses below as well.
-export const GITHUB_URL = "https://github.com/yannicschuller/flowplan";
+export const GITHUB_URL = LD_URL;
 
 export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 export const SPONSOR_URL = "https://github.com/sponsors/yannicschuller";
 export const DISCORD_URL = "https://discord.gg/bCEdB6MPrR";
-export const ISSUES_URL = `${GITHUB_URL}/issues`;
+export const ISSUES_URL = "https://github.com/yannicschuller/flowplan/issues";
 
 export type ReleaseChannel = "beta" | "release" | "";
 

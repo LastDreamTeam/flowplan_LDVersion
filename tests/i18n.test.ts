@@ -1,6 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localeTag, pickLocale, textLocale, translate, weekStart } from "../lib/i18n";
+import { interfaceLocale, localeTag, pickLocale, textLocale, translate, weekStart } from "../lib/i18n";
+
+test("LD opens in Simplified Chinese until a language or browser detection is chosen", () => {
+  for (const header of [undefined, null, "en-US", "de-DE,de", "fr-FR", "zh-TW"]) {
+    assert.equal(interfaceLocale(null, header), "zh");
+    assert.equal(interfaceLocale("unknown", header), "zh");
+    assert.equal(interfaceLocale("en", header), "en");
+    assert.equal(interfaceLocale("zh-Hant", header), "zh-Hant");
+  }
+  assert.equal(interfaceLocale("auto", "en-US,en;q=0.8"), "en-US");
+  assert.equal(interfaceLocale("auto", "fr;q=0.2,de;q=1"), "de");
+});
 
 test("the language: the reader's choice first, then the browser, English otherwise", () => {
   assert.equal(pickLocale("en", "de-DE,de;q=0.9"), "en");

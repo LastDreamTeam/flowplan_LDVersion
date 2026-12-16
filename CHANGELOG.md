@@ -2,6 +2,11 @@
 
 All releases of Flowplan, newest first. Written by the release workflow: the curated notes of release-notes/ where a release has them, and its commits.
 
+## [ld-0.14.3.1](https://github.com/LastDreamTeam/flowplan_LDVersion/releases/tag/ld-0.14.3.1) – 2026-12-16
+
+- 默认使用简体中文，保留你已选择的语言。
+- 管理员从 main_ld 检查 LD 版本更新。[查看升级说明](README.md#ld-update)
+
 ## v0.14.3 – 2026-12-14
 
 ### New

@@ -64,7 +64,12 @@ export default defineConfig({
     // table on phones see the real table, as "Tabelle" shows it for every
     // view on this device. tests/browser/database-phone.spec.ts removes it.
     storageState: {
-      cookies: [],
+      // The existing translated specs explicitly follow their browser's
+      // locale. The sign-in language test clears this to cover first use.
+      cookies: [{
+        name: "flowplan-lang", value: "auto", domain: new URL(baseURL).hostname,
+        path: "/", expires: -1, httpOnly: false, secure: false, sameSite: "Lax",
+      }],
       origins: [
         {
           origin: new URL(baseURL).origin,

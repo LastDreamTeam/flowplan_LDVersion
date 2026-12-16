@@ -166,8 +166,8 @@ test("admin.updateCheck: administrators only, with their own Später", async () 
   assert.equal(requests.length, 1);
   // Later, "Später" still holds for this version.
   // Portable (SQLite and PostgreSQL): the JSON is changed here, not in SQL.
-  const stored = await one<{ value: string }>("SELECT value FROM instance_state WHERE key='updateCheck'");
-  await run("UPDATE instance_state SET value=? WHERE key='updateCheck'", JSON.stringify({ ...JSON.parse(stored!.value), checkedAt: Date.now() - CHECK_NOW_MS - 1 }));
+  const stored = await one<{ value: string }>("SELECT value FROM instance_state WHERE key='updateCheck:ld'");
+  await run("UPDATE instance_state SET value=? WHERE key='updateCheck:ld'", JSON.stringify({ ...JSON.parse(stored!.value), checkedAt: Date.now() - CHECK_NOW_MS - 1 }));
   assert.equal(((await command(admin, { action: "admin.updateCheck" })) as { update: { later: boolean } }).update.later, true);
   assert.equal(requests.length, 2);
 });
@@ -179,7 +179,8 @@ test("the update hint names the command of the install method", () => {
     assert.equal(howTo.command, DOCKER_UPDATE_COMMAND);
     assert.equal(howTo.page, "updates");
   }
-  assert.equal(DOCKER_UPDATE_COMMAND, "docker compose pull && docker compose up -d");
+  assert.equal(DOCKER_UPDATE_COMMAND, 'test -z "$(git status --porcelain)" && test "$(git branch --show-current)" = main_ld && git pull --ff-only https://github.com/LastDreamTeam/flowplan_LDVersion.git main_ld && docker compose up -d --build flowplan');
+  assert.equal(HELM_UPDATE_COMMAND, "");
   for (const method of ["kubernetes", "helm", "k3s"]) {
     const howTo = updateHowTo(method);
     assert.equal(howTo.kind, "helm", method);

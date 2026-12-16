@@ -144,7 +144,7 @@ test("a guest writes on a shared notebook and the owner sees the stroke", async 
 test("on a phone the shared whiteboard opens in the editor, without upload entries", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "Phone layout");
   const { token } = await setup(page, "whiteboard");
-  await page.context().clearCookies();
+  await page.context().clearCookies({ name: /^(?!flowplan-lang$)/ });
   await page.goto(`/share/${token}`);
   await page.getByRole("button", { name: "Whiteboard bearbeiten" }).click();
   const wb = page.getByLabel("Whiteboard", { exact: true });

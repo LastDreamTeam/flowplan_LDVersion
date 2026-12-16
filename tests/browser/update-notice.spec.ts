@@ -43,7 +43,7 @@ test("instance administrators see a newer release, its security notes and can pu
     }),
   );
   // Asked afresh: whatever another spec's visit stored is forgotten.
-  db.prepare("DELETE FROM instance_state WHERE key='updateCheck' OR key LIKE 'updateLater:%'").run();
+  db.prepare("DELETE FROM instance_state WHERE key='updateCheck:ld' OR key LIKE 'updateLater:ld:%'").run();
   db.prepare("DELETE FROM instance_settings WHERE key='updateCheck'").run();
   rmSync(`${data}.release-requests.jsonl`, { force: true });
   const admin = await signIn(browser, db, mobile, true);
@@ -70,7 +70,7 @@ test("instance administrators see a newer release, its security notes and can pu
     await expect(hint.getByText("Sicherheitsupdate", { exact: true })).toBeVisible();
     await expect(hint.getByRole("listitem")).toHaveText(["Share links no longer reveal the workspace name (#900)."]);
     await expect(hint.getByRole("link", { name: "Versionshinweise" })).toHaveAttribute("href", html);
-    await expect(hint.getByRole("link", { name: "So aktualisierst du" })).toHaveAttribute("href", "https://docs.flowplan.org/de/updates");
+    await expect(hint.getByRole("link", { name: "So aktualisierst du" })).toHaveAttribute("href", "https://github.com/LastDreamTeam/flowplan_LDVersion/blob/main_ld/README.md#ld-update");
     if (command) await expect(hint.getByRole("textbox")).toHaveValue(command);
     else await expect(hint.getByRole("textbox")).toHaveCount(0);
     await shot(mobile ? "update-hint-phone" : "update-hint-light");
@@ -100,7 +100,7 @@ test("instance administrators see a newer release, its security notes and can pu
     await page.goto(`${origin}/#settings/instance`);
     await hint.getByRole("button", { name: "Später" }).click();
     await expect(hint).toHaveCount(0);
-    await expect.poll(() => db.prepare("SELECT value FROM instance_state WHERE key=?").get(`updateLater:${admin.uid}`)?.value).toBe("99.0.0");
+    await expect.poll(() => db.prepare("SELECT value FROM instance_state WHERE key=?").get(`updateLater:ld:${admin.uid}`)?.value).toBe("99.0.0");
     await page.reload();
     await expect(page.locator('[data-tile="version"]')).toBeVisible({ timeout: 15000 });
     await expect(hint).toHaveCount(0);
@@ -116,7 +116,7 @@ test("instance administrators see a newer release, its security notes and can pu
     await admin.context.close();
     await person.context.close();
     if (existsSync(`${data}.release.json`)) rmSync(`${data}.release.json`);
-    db.prepare("DELETE FROM instance_state WHERE key='updateCheck' OR key LIKE 'updateLater:%'").run();
+    db.prepare("DELETE FROM instance_state WHERE key='updateCheck:ld' OR key LIKE 'updateLater:ld:%'").run();
     db.prepare("DELETE FROM sessions WHERE user_id IN (?,?)").run(admin.uid, person.uid);
     db.prepare("UPDATE users SET disabled=1 WHERE id IN (?,?)").run(admin.uid, person.uid);
     db.close();

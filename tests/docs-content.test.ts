@@ -34,6 +34,8 @@ const readJson = <T>(file: string) => JSON.parse(readFileSync(file, "utf8")) as 
 // ---- Page parts, as the site reads them (lib/docs.ts there)
 
 function frontMatter(text: string) {
+  // Read the same Markdown on Windows checkouts as on the docs site.
+  text = text.replaceAll("\r\n", "\n");
   const m = text.match(/^---\n([\s\S]*?)\n---\n+/);
   if (!m) return { keywords: [] as string[], fresh: [] as string[], filter: false, body: text, present: false };
   const field = (name: string) => m[1].match(new RegExp(`^${name}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "";

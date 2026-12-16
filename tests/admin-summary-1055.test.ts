@@ -103,7 +103,7 @@ test("a hanging update check is never waited for", async () => {
   // The last answer is two days old: the check wants to ask again.
   const release = { version: "0.12.9", url: "https://github.com/yannicschuller/flowplan/releases/tag/v0.12.9", name: "v0.12.9", publishedAt: "2026-11-28T10:00:00.000Z", security: [] };
   await run(
-    "INSERT INTO instance_state(key,value) VALUES('updateCheck',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+    "INSERT INTO instance_state(key,value) VALUES('updateCheck:ld',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
     JSON.stringify({ checkedAt: Date.now() - 2 * 86_400_000, release }),
   );
   let asked = 0;

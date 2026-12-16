@@ -52,7 +52,7 @@ import type { ThemeChoice } from "@/lib/theme";
 import { ONBOARDING_GOALS, type OnboardingGoal, type OnboardingSource } from "@/lib/getting-started-items";
 import { STARTERS, starterCommand, startersFor, type StarterId } from "@/lib/onboarding-goals";
 import { migrationSource } from "@/lib/migration-sources";
-import { clearLocale, setLocale, useLocale, useT } from "./i18n";
+import { clearLocale, setLocale, useLanguageChoice, useLocale, useT } from "./i18n";
 import { Modal } from "./ui";
 import { Select } from "./select";
 import PushSettings from "./push-settings";
@@ -119,6 +119,7 @@ export function Onboarding({
   // Inside the apps "automatic" follows the device, not a browser.
   const inApp = useInFlowplanApp();
   const locale = useLocale();
+  const languageChoice = useLanguageChoice(boot.language);
   const owner = boot.workspace.role === "owner";
   const canCreate = boot.workspace.role !== "viewer" && !boot.workspace.guest;
   const space = boot.spaces.find((s) => !s.deleted_at);
@@ -384,7 +385,7 @@ export function Onboarding({
                 {t("Sprache", "Language")}
                 <Select
                   aria-label={t("Sprache", "Language")}
-                  value={boot.language ?? ""}
+                  value={languageChoice}
                   onChange={async (e) => {
                     const value = isLocale(e.target.value) ? e.target.value : null;
                     try {

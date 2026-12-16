@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cookies, headers } from "next/headers";
-import { LOCALE_COOKIE, pickLocale, translate } from "@/lib/i18n";
+import { LOCALE_COOKIE, interfaceLocale, translate } from "@/lib/i18n";
 import { ensureCatalog } from "@/lib/i18n-catalogs-server";
 import { brandFor, type Brand } from "@/lib/branding";
 import { webManifest } from "@/lib/web-manifest";
@@ -14,7 +14,7 @@ import { webManifest } from "@/lib/web-manifest";
 // service worker anyway.
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const head = await headers();
-  const locale = pickLocale((await cookies()).get(LOCALE_COOKIE)?.value, head.get("accept-language"));
+  const locale = interfaceLocale((await cookies()).get(LOCALE_COOKIE)?.value, head.get("accept-language"));
   await ensureCatalog(locale);
   let brand: Brand | null = null;
   try {

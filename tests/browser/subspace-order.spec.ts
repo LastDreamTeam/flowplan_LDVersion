@@ -107,7 +107,7 @@ test("an editor reorders sub-spaces with the menu; the order holds for everyone"
   await page.keyboard.press("Escape");
 
   // A viewer sees the same order and only what they may do.
-  await page.context().clearCookies();
+  await page.context().clearCookies({ name: /^(?!flowplan-lang$)/ });
   await signIn(page, f.viewer.token);
   // Reloaded: going to "/#home" from "/#…" only changes the hash and would
   // keep the editor's app (and its bootstrap) loaded.

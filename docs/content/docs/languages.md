@@ -12,11 +12,13 @@ Flowplan gibt es in {{facts.languages|word}} Sprachen: **Deutsch, Englisch, Span
 
 ## Sprache wählen
 
-Flowplan folgt der Sprache deines Browsers; Sprachen, die Flowplan nicht kennt, zeigen Englisch. Unter **Einstellungen → Darstellung & Sprache → Sprache** wählst du aus der Liste eine Sprache (mit Flagge) – sie gilt dann auf allen Geräten, auch für E-Mails und Push-Hinweise; **Automatisch (folgt dem Browser)** nimmt die Festlegung zurück und wählt für Browser auf amerikanischem Englisch (`en-US`) English (US), für andere englische Browser Englisch. Auf der Anmeldeseite öffnet der kleine Knopf in der Fußzeile (z. B. **🇩🇪 DE**) ein Menü mit allen Sprachen.
+Flowplan LD startet auf einem neuen Gerät mit **vereinfachtem Chinesisch** (`zh`). Die Sprachauswahl auf der Anmeldeseite (**🇨🇳 ZH**) merkt sich deine Wahl für diesen Browser. Unter **Einstellungen → Darstellung & Sprache → Sprache** legst du eine Sprache für alle Geräte fest, auch für E-Mails und Push-Hinweise.
 
-Chinesische Browser für Taiwan, Hongkong oder Macau (`zh-TW`, `zh-HK`, `zh-MO`) oder mit Langzeichen (`zh-Hant`) bekommen vereinfachtes Chinesisch, solange die [Übersetzung ins traditionelle Chinesisch](#traditionelles-chinesisch) in Arbeit ist – traditionelles Chinesisch (mit Datum und Zahlen in `zh-Hant-TW`) wählst du bis dahin selbst in der Sprachauswahl. Sobald sie fertig ist, bekommen diese Browser es automatisch. Andere chinesische Browser (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) bekommen vereinfachtes Chinesisch. {since=0.14.2}
+Mit **Automatisch (folgt dem Browser)** hebst du die Festlegung im Profil auf und übernimmst die Sprache dieses Browsers. Für amerikanisches Englisch (`en-US`) erhältst du dann English (US), für andere englische Browser und nicht unterstützte Sprachen Englisch.
 
-Spanisch (Español) ist ein neutrales Spanisch für Spanien und Lateinamerika, mit „tú“. Jeder spanische Browser bekommt es, gleich für welche Region (`es`, `es-ES`, `es-MX`, `es-419` …). {since=0.15.0}
+Bei automatischer Auswahl bekommen chinesische Browser für Taiwan, Hongkong oder Macau (`zh-TW`, `zh-HK`, `zh-MO`) oder mit Langzeichen (`zh-Hant`) vereinfachtes Chinesisch, solange die [Übersetzung ins traditionelle Chinesisch](#traditionelles-chinesisch) in Arbeit ist – traditionelles Chinesisch (mit Datum und Zahlen in `zh-Hant-TW`) wählst du bis dahin selbst in der Sprachauswahl. Sobald sie fertig ist, bekommen diese Browser es automatisch. Andere chinesische Browser (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) bekommen vereinfachtes Chinesisch. {since=0.14.2}
+
+Spanisch (Español) ist ein neutrales Spanisch für Spanien und Lateinamerika, mit „tú“. Bei automatischer Auswahl bekommt es jeder spanische Browser, gleich für welche Region (`es`, `es-ES`, `es-MX`, `es-419` …). {since=0.15.0}
 
 Datum, Uhrzeit und Zahlen folgen der Sprache (Französisch: `fr-FR`, z. B. „15 oct. 2026“ und „2 400,5“; Chinesisch: `zh-CN`, z. B. „2026年10月15日“; Russisch: `ru-RU`, z. B. „15 окт. 2026 г.“ und „2 400,5“; Polnisch: `pl-PL`; Portugiesisch: `pt-PT`; Spanisch: `es-ES`, z. B. „15 oct 2026“ und „2400,5“ {since=0.15.0}). Beim Rechnen in Notizen gilt das Dezimalkomma auch für Französisch, Polnisch, Portugiesisch, Russisch und Spanisch. Kalender beginnen die Woche in English (US) am Sonntag, in allen anderen Sprachen am Montag – sofern die Ansicht keinen eigenen Wochenbeginn hat.
 
@@ -89,7 +91,7 @@ Deutsch und Englisch stehen direkt im Code nebeneinander. Jede weitere Sprache i
 
 :::
 
-Die Sprache erscheint danach in der Auswahl auf der Anmeldeseite und im Profil, und Browser in dieser Sprache bekommen sie automatisch.
+Die Sprache erscheint danach in der Auswahl auf der Anmeldeseite und im Profil, und Browser in dieser Sprache bekommen sie bei automatischer Auswahl.
 
 ## Kataloge aktuell halten
 

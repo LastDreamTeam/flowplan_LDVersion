@@ -40,7 +40,7 @@ test("hiding the sponsor link keeps licence and source", () => {
 });
 
 test("the source link: the official repository unless FLOWPLAN_SOURCE_URL names another", () => {
-  assert.equal(sourceUrl({}), "https://github.com/yannicschuller/flowplan");
+  assert.equal(sourceUrl({}), "https://github.com/LastDreamTeam/flowplan_LDVersion");
   assert.equal(aboutInfo(BROWSER, {}).customSource, false);
   const custom = aboutInfo(BROWSER, { FLOWPLAN_SOURCE_URL: " https://git.example.org/team/flowplan-fork/ " });
   assert.equal(custom.sourceUrl, "https://git.example.org/team/flowplan-fork");

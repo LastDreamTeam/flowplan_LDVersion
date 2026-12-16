@@ -1,14 +1,18 @@
 // The version line at the top of the server log (instrumentation.ts, #194).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { versionLine, type BuildInfo } from "../lib/build-info";
+import { buildInfo, versionLine, type BuildInfo } from "../lib/build-info";
+
+test("the build links to the LD repository", () => {
+  assert.equal(buildInfo().repository, "https://github.com/LastDreamTeam/flowplan_LDVersion");
+});
 
 const build: BuildInfo = {
   version: "0.9.3",
   commit: "abc1234def5678abc1234def5678abc1234def56",
   builtAt: "2026-11-10T09:00:00.000Z",
   node: "v26.1.0",
-  repository: "https://github.com/yannicschuller/flowplan",
+  repository: "https://github.com/LastDreamTeam/flowplan_LDVersion",
 };
 
 test("the version line names version, channel, commit, build time and Node.js", () => {

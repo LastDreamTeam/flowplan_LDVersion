@@ -16,10 +16,11 @@
 // locales/reference/de.json gives the German text of every key, for
 // translators (generated, not a catalogue).
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { join, relative, sep } from "node:path";
 import { parse } from "@babel/parser";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const localesDir = join(root, "locales");
 const TRANSLATORS = new Set(["t", "tr", "ct", "pick", "say", "bad"]);
 const CURRIED = new Set(["translate", "tr", "serverT"]);
@@ -62,7 +63,7 @@ for (const file of ["components", "lib", "app"].flatMap((d) => files(join(root, 
     sourceType: "module",
     plugins: ["typescript", ...(file.endsWith(".tsx") ? ["jsx"] : [])],
   });
-  const table = TABLE_FILES.has(relative(root, file));
+  const table = TABLE_FILES.has(relative(root, file).split(sep).join("/"));
   walk(ast.program, (node) => {
     // Tables marked "// i18n-table: 1" (English at that tuple index; several
     // indexes allowed) or "// i18n-table: values" (English object values).
